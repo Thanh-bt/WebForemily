@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emily Food — Thịt Bò Thượng Hạng &amp; Hải Sản Nhập Khẩu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       GIAO DIỆN CỬA HÀNG KHÁCH HÀNG (#/cua-hang)
+       ======================================================================== -->
+  <div id="storefront-view">
+
+    <!-- Top Utility Bar -->
+    <div class="top-utility-bar">
+      <div class="container top-utility-inner">
+        <div class="top-store-info">
+          <span class="top-badge-cold">❄️ CHUỖI LẠNH CHUẨN 0°C – 4°C</span>
+          <span id="top-hours-text" style="color:#BFB9AE;font-size:11.5px;">08:00 – 19:00</span>
+        </div>
+
+        <div class="top-right-controls">
+          <a id="top-hotline-anchor" href="tel:02837442565" class="top-hotline-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Hotline: <strong id="top-hotline-number">028 3744 2565</strong></span>
+          </a>
+
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" id="lang-btn-vi" data-action="set-lang" data-lang="vi" class="lang-btn active">VI</button>
+            <button type="button" id="lang-btn-en" data-action="set-lang" data-lang="en" class="lang-btn">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="main-header">
+      <div class="container">
+        <div class="header-inner">
+          <div class="brand-group">
+            <button type="button" class="mobile-menu-btn" data-action="toggle-mobile-nav" aria-label="Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+
+            <a href="#/cua-hang" data-action="reset-filters" class="brand-link">
+              <div class="brand-monogram">EF</div>
+              <span class="brand-title" id="header-store-name">Emily Food</span>
+            </a>
+          </div>
+
+          <nav class="desktop-nav">
+            <button type="button" class="nav-item" data-action="reset-filters" data-i18n="nav_home">Trang chủ</button>
+            <button type="button" class="nav-item active" data-action="select-category" data-category="all" data-scroll="shop" data-i18n="nav_products">Sản phẩm</button>
+
+            <div class="nav-dropdown-wrapper">
+              <button type="button" class="nav-item">
+                <span data-i18n="nav_categories">Danh mục</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="nav-mega-menu">
+                <div class="mega-menu-card">
+                  <div>
+                    <div class="mega-col-title beef">Thịt Bò &amp; Chế Biến</div>
+                    <ul class="mega-list">
+                      <li><button type="button" class="mega-link-btn" data-action="select-category" data-category="beef" data-scroll="shop">Thịt Bò Thượng Hạng</button></li>
+                      <li><button type="button" class="mega-link-btn" data-action="select-category" data-category="ready-to-cook" data-scroll="shop">Ready to Cook</button></li>
+                      <li><button type="button" class="mega-link-btn" data-action="select-category" data-category="vegetarian" data-scroll="shop">Thực Phẩm Chay</button></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="mega-col-title sea">Seafood Nhập Khẩu</div>
+                    <ul class="mega-list">
+                      <li><button type="button" class="mega-link-btn" data-action="select-category" data-category="seafood" data-scroll="shop">Cá Hồi, Cá Tuyết &amp; Sashimi</button></li>
+                      <li><button type="button" class="mega-link-btn" data-action="select-category" data-category="promotions" data-scroll="shop">Ưu Đãi Khuyến Mãi</button></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="nav-item" data-action="select-category" data-category="promotions" data-scroll="shop">
+              <span data-i18n="nav_promotions">Khuyến mãi</span>
+              <span class="sale-pill">SALE</span>
+            </button>
+
+            <a href="#quality-commitments" class="nav-item" data-i18n="nav_quality">Chất lượng</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="search-box desktop-search">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="desktop-search-input" data-action="search-input" placeholder="Tìm Wagyu, Cá hồi..." data-i18n-placeholder="search_placeholder" />
+            </div>
+
+            <button type="button" class="cart-trigger-btn" data-action="open-cart">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span data-i18n="cart_btn">Giỏ hàng</span>
+              <span id="header-cart-count" class="cart-badge-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-search-bar">
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="mobile-search-input" data-action="search-input" placeholder="Tìm Wagyu, Cá hồi, Thực phẩm chay..." data-i18n-placeholder="search_placeholder" />
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden">
+        <button type="button" class="mobile-nav-link" data-action="reset-filters" data-i18n="nav_home">Trang chủ</button>
+        <button type="button" class="mobile-nav-link" data-action="select-category" data-category="seafood" data-scroll="shop">Seafood</button>
+        <button type="button" class="mobile-nav-link" data-action="select-category" data-category="beef" data-scroll="shop">Thịt Bò</button>
+        <button type="button" class="mobile-nav-link" data-action="select-category" data-category="vegetarian" data-scroll="shop">Thực phẩm chay</button>
+        <button type="button" class="mobile-nav-link" data-action="select-category" data-category="ready-to-cook" data-scroll="shop">Ready to cook</button>
+        <button type="button" class="mobile-nav-link" data-action="select-category" data-category="promotions" data-scroll="shop">
+          <span data-i18n="nav_promotions">Khuyến mãi</span>
+          <span class="sale-pill">SALE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Editorial Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker" data-i18n="hero_kicker">CHUẨN MỰC BOUTIQUE NHẬP KHẨU CHÍNH NGẠCH</span>
+          <h1 class="hero-title" data-i18n="hero_title">Tinh Hoa Thịt Bò Thượng Hạng &amp; Hải Sản Đại Dương Tươi Ngon</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Tuyển chọn khắt khe từng thớ vân mỡ Wagyu Nhật Bản, Bò Mỹ USDA Prime, Cá hồi Na Uy chuẩn Sashimi cùng thực phẩm chay &amp; set Ready to cook tiện lợi — giao lạnh hỏa tốc trong 2 giờ.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#shop-section" class="btn-primary">
+              <span data-i18n="hero_cta_shop">Khám phá thực đơn hôm nay</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <button type="button" class="btn-outline-light" data-action="select-category" data-category="promotions" data-scroll="shop">
+              <span data-i18n="hero_cta_sale">Ưu đãi đặc biệt trong tuần</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-highlights-card">
+          <div class="hero-stat-row">
+            <div class="hero-stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="hero-stat-title" data-i18n="hero_feat1_t">100% Nhập Khẩu Chính Ngạch</div>
+              <div class="hero-stat-sub" data-i18n="hero_feat1_d">Đầy đủ C/O, kiểm dịch &amp; truy xuất mã lô (LOT)</div>
+            </div>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="hero-stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </div>
+            <div>
+              <div class="hero-stat-title" data-i18n="hero_feat2_t">Cắt Steak &amp; Phi Lê Sashimi Miễn Phí</div>
+              <div class="hero-stat-sub" data-i18n="hero_feat2_d">Tùy chọn độ dày lát cắt &amp; hút chân không từng khay</div>
+            </div>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="hero-stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="hero-stat-title" data-i18n="hero_feat3_t">Giao Hỏa Tốc Túi Giữ Nhiệt 2H</div>
+              <div class="hero-stat-sub" data-i18n="hero_feat3_d">Kèm đá gel chuyên dụng giữ chuẩn 0°C – 4°C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+      <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+        <a href="#/cua-hang" data-action="reset-filters" class="breadcrumb-link" data-i18n="nav_home">Trang chủ</a>
+        <span>/</span>
+        <span style="font-weight:600;color:var(--text-charcoal);" data-i18n="breadcrumb_shop">Cửa hàng Emily Food</span>
+      </nav>
+    </div>
+
+    <!-- Main 2-Column Shop Layout -->
+    <main id="shop-section" class="shop-main-section">
+      <div class="container">
+
+        <div class="mobile-filter-toggle-wrap">
+          <button type="button" class="mobile-filter-btn" data-action="toggle-mobile-sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span data-i18n="mobile_filter_btn">Danh mục &amp; Bộ lọc sản phẩm</span>
+          </button>
+        </div>
+
+        <div class="shop-two-col">
+          <!-- LEFT SIDEBAR -->
+          <aside id="shop-sidebar" class="shop-sidebar mobile-collapsed">
+
+            <!-- 1. Mini Shopping Cart -->
+            <div class="sidebar-widget">
+              <div class="widget-header">
+                <h2 class="widget-title">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-wine)" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  <span data-i18n="sidebar_cart_title">Giỏ Hàng Của Bạn</span>
+                </h2>
+                <span id="sidebar-cart-count" class="mini-cart-badge">0</span>
+              </div>
+
+              <div id="sidebar-cart-list" class="mini-cart-list"></div>
+
+              <div id="sidebar-cart-footer" class="mini-cart-footer hidden">
+                <div class="mini-cart-subtotal">
+                  <span data-i18n="cart_subtotal">Tạm tính:</span>
+                  <span id="sidebar-cart-total" style="color:var(--accent-wine);">0 ₫</span>
+                </div>
+                <button type="button" class="btn-full" data-action="open-cart" data-i18n="sidebar_checkout_btn">
+                  Xem giỏ &amp; Đặt hàng
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Product Categories Filter -->
+            <div class="sidebar-widget">
+              <div class="widget-header">
+                <h2 class="widget-title" data-i18n="sidebar_cat_title">Danh Mục Sản Phẩm</h2>
+              </div>
+              <ul id="sidebar-category-list" class="cat-list"></ul>
+            </div>
+
+            <!-- 3. Price Range Filter -->
+            <div class="sidebar-widget">
+              <div class="widget-header">
+                <h2 class="widget-title" data-i18n="sidebar_price_title">Lọc Khoảng Giá</h2>
+              </div>
+
+              <input type="range" id="price-slider-input" class="price-slider" min="150000" max="5000000" step="50000" value="5000000" data-action="price-slide" />
+              <div class="price-bounds">
+                <span>0 ₫</span>
+                <span>5.000.000 ₫</span>
+              </div>
+
+              <div class="price-current-box">
+                <span data-i18n="price_label">Mức tối đa:</span>
+                <span id="price-slider-value" style="color:var(--accent-wine);">5.000.000 ₫</span>
+              </div>
+
+              <div class="price-btn-row">
+                <button type="button" class="btn-dark-sm" data-action="apply-price" data-i18n="btn_filter">Áp dụng lọc</button>
+                <button type="button" class="btn-reset-sm" data-action="reset-filters" data-i18n="btn_reset">Đặt lại</button>
+              </div>
+            </div>
+
+          </aside>
+
+          <!-- RIGHT PRODUCT GRID AREA -->
+          <div>
+            <div class="shop-toolbar">
+              <div>
+                <div id="results-count-label" class="results-summary">Hiển thị sản phẩm</div>
+                <div id="active-filter-chips" class="active-chips hidden"></div>
+              </div>
+
+              <div class="sort-control">
+                <label for="sort-select" style="color:var(--text-muted);" data-i18n="sort_label">Sắp xếp:</label>
+                <select id="sort-select" class="sort-select" data-action="sort-change">
+                  <option value="default" data-i18n="sort_default">Mặc định / Nổi bật</option>
+                  <option value="price-asc" data-i18n="sort_price_asc">Giá: Thấp đến Cao</option>
+                  <option value="price-desc" data-i18n="sort_price_desc">Giá: Cao đến Thấp</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="product-grid" class="products-grid"></div>
+
+            <div id="empty-products-box" class="empty-state-box hidden">
+              <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:8px;" data-i18n="empty_title">Không tìm thấy sản phẩm phù hợp</h3>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;" data-i18n="empty_desc">
+                Vui lòng thử nới rộng khoảng giá, xóa từ khóa tìm kiếm hoặc chọn danh mục khác.
+              </p>
+              <button type="button" class="btn-primary" data-action="reset-filters" data-i18n="btn_view_all">Xem tất cả sản phẩm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Quality Commitments Section -->
+    <section id="quality-commitments" class="quality-section">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="section-kicker" data-i18n="quality_kicker">CAM KẾT CHẤT LƯỢNG EMILY FOOD</span>
+          <h2 class="section-title-serif" data-i18n="quality_title">Tiêu Chuẩn Tuyển Chọn &amp; Bảo Quản Khắt Khe</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon-box wine">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title" data-i18n="pillar1_t">Nguồn Gốc Nhập Khẩu Minh Bạch</h3>
+              <p class="pillar-desc" data-i18n="pillar1_d">
+                Đầy đủ chứng nhận xuất xứ (C/O), kiểm dịch thú y và VSATTP cho từng lô Bò Wagyu Nhật, Bò Úc và Cá hồi Na Uy.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon-box sea">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title" data-i18n="pillar2_t">Chuỗi Lạnh Chuẩn Mực 0°C – 4°C</h3>
+              <p class="pillar-desc" data-i18n="pillar2_d">
+                Bảo quản mát Chilled giữ trọn vị ngọt tự nhiên và cấu trúc vân mỡ; giao hàng kèm túi giữ nhiệt &amp; đá gel chuyên dụng.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon-box gold">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </div>
+            <div>
+              <h3 class="pillar-title" data-i18n="pillar3_t">Sơ Chế Nghệ Nhân Theo Yêu Cầu</h3>
+              <p class="pillar-desc" data-i18n="pillar3_d">
+                Cắt dày Steak 2.5cm, thái lát mỏng lẩu/nướng hoặc phi lê Sashimi rút xương miễn phí ngay trước khi giao.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <div class="brand-monogram">EF</div>
+              <span class="brand-title footer-brand-title" id="footer-store-name">Emily Food</span>
+            </div>
+            <p class="footer-desc" data-i18n="footer_about">
+              Chuyên cung cấp thịt bò Wagyu Nhật Bản, Bò Mỹ USDA Prime, Cá hồi Na Uy tươi chuẩn Sashimi, thực phẩm chay cao cấp và set Ready to cook phục vụ bữa ăn gia đình.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-heading" data-i18n="footer_store_heading">Thông Tin Cửa Hàng</h3>
+            <ul class="footer-info-list">
+              <li class="footer-info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6D884" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="footer-store-address">Số 18 Đường Thảo Điền, Phường Thảo Điền, TP. Thủ Đức, TP.HCM</span>
+              </li>
+              <li class="footer-info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6D884" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Hotline: <strong id="footer-store-hotline">028 3744 2565</strong></span>
+              </li>
+              <li class="footer-info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6D884" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="footer-store-hours">08:00 – 19:00 (Thứ 2 – Chủ Nhật)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-heading" data-i18n="footer_policy_heading">Dịch Vụ Khách Hàng</h3>
+            <ul class="footer-info-list">
+              <li data-i18n="footer_pol1">• Sơ chế cắt Steak, thái lẩu, phi lê Sashimi miễn phí</li>
+              <li data-i18n="footer_pol2">• Giao hỏa tốc 2H nội thành kèm túi giữ nhiệt &amp; đá gel</li>
+              <li data-i18n="footer_pol3">• Đổi trả 100% nếu sản phẩm không đạt chuẩn tươi ngon</li>
+              <li data-i18n="footer_pol4">• Hỗ trợ thanh toán COD &amp; chuyển khoản VietQR</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span>© 2026 <strong id="footer-copy-name">Emily Food</strong>. All rights reserved.</span>
+          <button type="button" class="manager-secret-trigger" data-action="open-manager-route" title="Cổng Quản Trị Nội Bộ (#/quan-ly)">
+            <span>🔒 Quản trị nội bộ</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       CỔNG QUẢN TRỊ NỘI BỘ (#/quan-ly)
+       ======================================================================== -->
+  <div id="manager-view" class="manager-portal-shell hidden">
+    <header class="manager-topbar">
+      <div class="container manager-topbar-inner">
+        <div class="manager-brand-wrap">
+          <div class="brand-monogram">EF</div>
+          <div>
+            <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;" id="mgr-topbar-store-name">Emily Food</div>
+            <span class="manager-role-pill">Cổng Quản Trị &amp; Kho Vận</span>
+          </div>
+        </div>
+
+        <div class="manager-actions-row">
+          <button type="button" class="btn-mgr-ghost" data-action="go-storefront">
+            ← Xem Trang Khách Hàng
+          </button>
+          <button type="button" class="btn-mgr-ghost" data-action="manager-logout" style="border-color:rgba(239,68,68,0.45);color:#FCA5A5;">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="manager-tabs-bar">
+      <div class="container">
+        <div class="manager-tabs-list">
+          <button type="button" class="mgr-tab-btn active" data-action="switch-mgr-tab" data-tab="inventory">
+            <span>📦 Quản lý Kho &amp; Lô hàng</span>
+            <span id="mgr-lowstock-badge" class="mgr-badge-alert hidden">0</span>
+          </button>
+          <button type="button" class="mgr-tab-btn" data-action="switch-mgr-tab" data-tab="orders">
+            <span>📋 Đơn hàng &amp; Điều phối</span>
+            <span id="mgr-neworders-badge" class="mgr-badge-alert">0</span>
+          </button>
+          <button type="button" class="mgr-tab-btn" data-action="switch-mgr-tab" data-tab="settings">
+            <span>⚙️ Cấu hình Cửa hàng &amp; Quản lý</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container manager-content-area">
+      <!-- TAB 1: INVENTORY & BATCH MANAGEMENT -->
+      <section id="mgr-tab-inventory">
+        <div id="mgr-kpi-cards" class="kpi-grid"></div>
+
+        <div class="mgr-panel-card">
+          <div class="mgr-panel-toolbar">
+            <div>
+              <h2 style="font-family:var(--font-serif);font-size:20px;font-weight:700;">Danh Sách Tồn Kho &amp; Mã Lô Nhập (LOT)</h2>
+              <p style="font-size:12.5px;color:var(--text-muted);">Thêm/xóa sản phẩm, nhập kho và bấm "Lưu vào file code (script.js)" để ghi vĩnh viễn.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="text" id="mgr-inv-search" class="form-input" style="width:220px;" placeholder="Tìm tên SP hoặc mã LOT..." data-action="mgr-inv-search" />
+              <button type="button" class="btn-dispatch" style="padding:10px 14px;background:#FEF3C7;border-color:#F59E0B;color:#92400E;" data-action="export-code-js">
+                💾 Lưu vào file code (script.js)
+              </button>
+              <button type="button" class="btn-primary" data-action="open-add-product-modal">
+                + Thêm sản phẩm mới
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Danh mục &amp; Xuất xứ</th>
+                  <th>Mã Lô (LOT)</th>
+                  <th>Đơn giá</th>
+                  <th>Tồn kho</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-inventory-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDERS & DISPATCH -->
+      <section id="mgr-tab-orders" class="hidden">
+        <div class="mgr-panel-card">
+          <div class="mgr-panel-toolbar">
+            <div>
+              <h2 style="font-family:var(--font-serif);font-size:20px;font-weight:700;">Điều Phối Đơn Hàng &amp; Phiếu Sơ Chế</h2>
+              <p style="font-size:12.5px;color:var(--text-muted);">Chuyển thông tin phiếu đơn qua Zalo hoặc in phiếu cho bếp sơ chế.</p>
+            </div>
+          </div>
+
+          <div id="mgr-order-status-pills" class="status-filter-pills"></div>
+          <div id="mgr-orders-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STORE SETTINGS -->
+      <section id="mgr-tab-settings" class="hidden">
+        <div class="mgr-panel-card" style="max-width:680px;">
+          <h2 style="font-family:var(--font-serif);font-size:20px;font-weight:700;margin-bottom:6px;">Cấu Hình Cửa Hàng &amp; Kênh Quản Lý</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">
+            Thông tin này đồng bộ trực tiếp lên trang khách hàng, mục nhận tại cửa hàng và phiếu đơn hàng.
+          </p>
+
+          <form id="mgr-settings-form" data-action="save-store-settings" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label class="form-field-label">Tên cửa hàng</label>
+              <input type="text" id="cfg-store-name" class="form-input" required />
+            </div>
+
+            <div>
+              <label class="form-field-label">Địa chỉ cửa hàng</label>
+              <input type="text" id="cfg-store-address" class="form-input" required />
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label class="form-field-label">Hotline cửa hàng</label>
+                <input type="text" id="cfg-store-hotline" class="form-input" required />
+              </div>
+              <div>
+                <label class="form-field-label">Giờ mở cửa</label>
+                <input type="text" id="cfg-store-hours" class="form-input" required />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label class="form-field-label">SĐT Zalo Quản lý nhận đơn</label>
+                <input type="text" id="cfg-mgr-zalo" class="form-input" required />
+              </div>
+              <div>
+                <label class="form-field-label">Email Quản lý nhận đơn</label>
+                <input type="email" id="cfg-mgr-email" class="form-input" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-field-label">Mật khẩu đăng nhập Quản lý (#/quan-ly)</label>
+              <input type="text" id="cfg-mgr-password" class="form-input" required />
+            </div>
+
+            <div style="padding-top:8px;">
+              <button type="submit" class="btn-primary">Lưu cấu hình cửa hàng</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODALS & CART DRAWER
+       ======================================================================== -->
+
+  <!-- Product Detail & Cut Customization Modal -->
+  <div id="product-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="product-modal-grid">
+        <div id="modal-visual-pane" class="product-modal-visual">
+          <div id="modal-product-artwork"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <span id="modal-lot-badge" class="lot-pill"></span>
+            <span id="modal-stock-badge" class="stock-pill"></span>
+          </div>
+        </div>
+
+        <div class="product-modal-form">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <span id="modal-origin-tag" style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-wine);"></span>
+            <button type="button" class="modal-close-btn" data-action="close-product-modal">✕</button>
+          </div>
+
+          <h3 id="modal-product-title" style="font-family:var(--font-serif);font-size:21px;font-weight:700;line-height:1.3;"></h3>
+
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span id="modal-unit-price" style="font-size:20px;font-weight:800;color:var(--accent-wine);"></span>
+            <span id="modal-old-price" class="price-old hidden"></span>
+          </div>
+
+          <p id="modal-product-desc" style="font-size:13px;color:var(--text-muted);"></p>
+
+          <div id="modal-weight-section">
+            <label class="form-field-label" data-i18n="modal_weight_label">1. Chọn quy cách trọng lượng:</label>
+            <div class="weight-options-grid">
+              <button type="button" id="weight-opt-500" class="weight-option-btn active" data-action="select-modal-weight" data-weight="0.5">
+                <div style="font-weight:700;font-size:13.5px;">Gói 500g (0.5 KG)</div>
+                <div id="weight-price-500" style="font-size:12px;color:var(--accent-wine);font-weight:600;"></div>
+              </button>
+              <button type="button" id="weight-opt-1000" class="weight-option-btn" data-action="select-modal-weight" data-weight="1">
+                <div style="font-weight:700;font-size:13.5px;">Khay 1 KG (1.0 KG)</div>
+                <div id="weight-price-1000" style="font-size:12px;color:var(--accent-wine);font-weight:600;"></div>
+              </button>
+            </div>
+          </div>
+
+          <div id="modal-fixed-pack-box" class="hidden" style="background:var(--bg-cream);border:1px solid var(--border-cream);border-radius:var(--radius-md);padding:10px 14px;font-size:13px;font-weight:700;"></div>
+
+          <div>
+            <label class="form-field-label" data-i18n="modal_cut_label">Yêu cầu sơ chế (Miễn phí):</label>
+            <select id="modal-cut-select" class="form-select"></select>
+          </div>
+
+          <div>
+            <input type="text" id="modal-butcher-note" class="form-input" placeholder="Ghi chú thêm (VD: Hút chân không từng khay...)" data-i18n-placeholder="modal_note_placeholder" />
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid var(--border-cream);">
+            <div class="qty-stepper">
+              <button type="button" class="qty-step-btn" data-action="modal-qty-delta" data-delta="-1">−</button>
+              <span id="modal-qty-display" class="qty-step-val">1</span>
+              <button type="button" class="qty-step-btn" data-action="modal-qty-delta" data-delta="1">+</button>
+            </div>
+            <button type="button" class="btn-primary" style="flex:1;" data-action="confirm-modal-add">
+              <span data-i18n="btn_add_cart">Thêm vào giỏ hàng</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop hidden">
+    <div class="cart-drawer-panel">
+      <div class="drawer-header">
+        <h3 style="font-family:var(--font-serif);font-size:19px;font-weight:700;" data-i18n="drawer_cart_title">Giỏ Hàng &amp; Thanh Toán</h3>
+        <button type="button" class="modal-close-btn" data-action="close-cart">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="order-success-banner" class="order-success-card hidden">
+          <div style="font-weight:800;font-size:16px;margin-bottom:4px;" data-i18n="order_ok_title">✓ Đặt hàng thành công!</div>
+          <div id="order-ok-code" style="font-family:monospace;font-weight:700;margin-bottom:8px;"></div>
+          <p id="order-ok-summary" style="font-size:12.5px;line-height:1.55;margin-bottom:12px;"></p>
+          <button type="button" class="btn-dark-sm" style="background:#166534;" data-action="dismiss-order-success" data-i18n="order_continue">Tiếp tục mua sắm</button>
+        </div>
+
+        <div id="drawer-cart-items" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <form id="checkout-form" data-action="submit-order" class="hidden" style="display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--border-cream);">
+          <h4 style="font-family:var(--font-serif);font-size:16px;font-weight:700;" data-i18n="checkout_heading">Thông Tin Giao Nhận Chuẩn Lạnh</h4>
+
+          <div class="delivery-toggle-grid">
+            <button type="button" id="deliv-btn-express" class="delivery-choice-btn active" data-action="set-delivery-mode" data-mode="express">
+              <span data-i18n="deliv_express">⚡ Giao hỏa tốc 2H</span>
+            </button>
+            <button type="button" id="deliv-btn-pickup" class="delivery-choice-btn" data-action="set-delivery-mode" data-mode="pickup">
+              <span data-i18n="deliv_pickup">🏪 Nhận tại cửa hàng</span>
+            </button>
+          </div>
+
+          <div id="single-store-pickup-info" class="single-pickup-box hidden">
+            <div style="font-weight:700;margin-bottom:2px;" id="pickup-single-name">Emily Food</div>
+            <div id="pickup-single-address">Số 18 Đường Thảo Điền, Phường Thảo Điền, TP. Thủ Đức, TP.HCM</div>
+            <div style="margin-top:3px;font-size:11.5px;opacity:0.9;">
+              <span data-i18n="pickup_hours_label">Giờ nhận hàng:</span> <strong id="pickup-single-hours">08:00 – 19:00 (Thứ 2 – Chủ Nhật)</strong>
+            </div>
+          </div>
+
+          <input type="text" id="chk-name" class="form-input" required placeholder="Họ và tên người nhận *" data-i18n-placeholder="chk_name" />
+          <input type="tel" id="chk-phone" class="form-input" required placeholder="Số điện thoại liên hệ *" data-i18n-placeholder="chk_phone" />
+          <div id="chk-address-wrap">
+            <input type="text" id="chk-address" class="form-input" required placeholder="Địa chỉ giao hàng (Số nhà, Phường/Quận) *" data-i18n-placeholder="chk_address" />
+          </div>
+          <textarea id="chk-note" class="form-textarea" rows="2" placeholder="Ghi chú đơn hàng (VD: Giao trước 17h, kèm sốt tiêu đen...)" data-i18n-placeholder="chk_note"></textarea>
+
+          <div>
+            <label class="form-field-label" data-i18n="pay_label">Phương thức thanh toán:</label>
+            <select id="chk-payment" class="form-select">
+              <option value="COD" data-i18n="pay_cod">Thanh toán khi nhận hàng (COD)</option>
+              <option value="VietQR" data-i18n="pay_qr">Chuyển khoản nhanh VietQR</option>
+            </select>
+          </div>
+
+          <div style="background:var(--bg-cream);border:1px solid var(--border-cream);border-radius:var(--radius-md);padding:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">
+              <span data-i18n="cold_pack_label">Đóng gói túi giữ nhiệt &amp; đá gel:</span>
+              <span style="color:var(--status-green);font-weight:700;" data-i18n="free_label">Miễn phí</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;border-top:1px solid var(--border-cream);">
+              <span style="font-weight:700;font-size:14px;" data-i18n="total_label">Tổng thanh toán:</span>
+              <span id="drawer-grand-total" style="font-size:20px;font-weight:800;color:var(--accent-wine);">0 ₫</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;padding:14px;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;">
+            <span data-i18n="btn_confirm_order">Xác nhận đặt hàng</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manager Login Modal -->
+  <div id="manager-auth-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:700;">Đăng Nhập Quản Trị</h3>
+        <button type="button" class="modal-close-btn" data-action="cancel-manager-auth">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+        Khu vực dành riêng cho quản lý cửa hàng <strong>Emily Food</strong>. Vui lòng nhập mật khẩu để truy cập kho hàng &amp; điều phối đơn.
+      </p>
+
+      <form id="manager-auth-form" data-action="submit-manager-auth" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="form-field-label">Mật khẩu quản trị</label>
+          <input type="password" id="mgr-login-password" class="form-input" placeholder="Nhập mật khẩu (mặc định: admin123)" required />
+        </div>
+        <div id="mgr-auth-error" class="hidden" style="color:var(--status-red);font-size:12.5px;font-weight:600;">
+          Mật khẩu không chính xác. Vui lòng thử lại!
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button type="submit" class="btn-primary" style="flex:1;">Vào trang Quản lý</button>
+          <button type="button" class="btn-reset-sm" data-action="cancel-manager-auth">Quay lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Restock Modal -->
+  <div id="restock-modal" class="modal-backdrop hidden">
+    <div class="modal-card sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);font-size:19px;font-weight:700;">Nhập Kho Lô Hàng Mới</h3>
+        <button type="button" class="modal-close-btn" data-action="close-restock-modal">✕</button>
+      </div>
+      <div id="restock-product-name" style="font-weight:700;color:var(--accent-wine);margin-bottom:14px;font-size:14px;"></div>
+
+      <form id="restock-form" data-action="submit-restock" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label id="restock-qty-label" class="form-field-label">Số lượng nhập thêm (KG)</label>
+          <input type="number" id="restock-kg-input" class="form-input" step="0.5" min="0.5" value="10" required />
+        </div>
+        <div>
+          <label class="form-field-label">Cập nhật Mã Lô (LOT)</label>
+          <input type="text" id="restock-lot-input" class="form-input" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Xác nhận nhập kho</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add New Product Modal (Tích hợp thêm & xem trước ảnh sản phẩm) -->
+  <div id="add-product-modal" class="modal-backdrop hidden">
+    <div class="modal-card md">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:700;">Thêm Sản Phẩm Mới Lên Cửa Hàng</h3>
+        <button type="button" class="modal-close-btn" data-action="close-add-product-modal">✕</button>
+      </div>
+
+      <form id="add-product-form" data-action="submit-new-product" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label class="form-field-label">Tên sản phẩm (Tiếng Việt) *</label>
+            <input type="text" id="new-prod-name-vi" class="form-input" placeholder="VD: Sườn Non Bò Mỹ Rút Xương" required />
+          </div>
+          <div>
+            <label class="form-field-label">Tên sản phẩm (Tiếng Anh) *</label>
+            <input type="text" id="new-prod-name-en" class="form-input" placeholder="VD: USDA Prime Boneless Short Rib" required />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label class="form-field-label">Danh mục *</label>
+            <select id="new-prod-cat" class="form-select">
+              <option value="seafood">Seafood</option>
+              <option value="beef">Thịt Bò</option>
+              <option value="vegetarian">Thực phẩm chay</option>
+              <option value="ready-to-cook">Ready to cook</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-field-label">Xuất xứ *</label>
+            <input type="text" id="new-prod-origin" class="form-input" placeholder="VD: Nhật Bản / Na Uy / Hoa Kỳ" required />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label class="form-field-label">Hình thức bán *</label>
+            <select id="new-prod-sell-mode" class="form-select" data-action="change-sell-mode">
+              <option value="weight">Bán theo KG (Khách chọn 500g / 1KG)</option>
+              <option value="tray">Bán theo Khay (Đóng sẵn 1 khay)</option>
+              <option value="fixed">Khối lượng cố định / Nguyên gói</option>
+            </select>
+          </div>
+          <div id="new-prod-pack-label-wrap" class="hidden">
+            <label class="form-field-label">Quy cách đóng gói *</label>
+            <input type="text" id="new-prod-pack-label" class="form-input" placeholder="VD: Khay 500g / Hộp 250g / Túi 1kg" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div>
+            <label id="new-prod-price-label" class="form-field-label">Giá bán / KG (₫) *</label>
+            <input type="number" id="new-prod-price" class="form-input" step="10000" min="20000" value="650000" required />
+          </div>
+          <div>
+            <label id="new-prod-stock-label" class="form-field-label">Tồn kho ban đầu (KG) *</label>
+            <input type="number" id="new-prod-stock" class="form-input" step="0.5" min="0.5" value="15" required />
+          </div>
+          <div>
+            <label class="form-field-label">Mã Lô (LOT) *</label>
+            <input type="text" id="new-prod-lot" class="form-input" value="LOT-EF269" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="form-field-label">Mô tả ngắn</label>
+          <input type="text" id="new-prod-desc" class="form-input" placeholder="Mô tả vân mỡ, độ tươi ngọt và cách chế biến phù hợp..." />
+        </div>
+
+        <!-- KHỐI CHỌN / NHẬP ẢNH SẢN PHẨM MỚI -->
+        <div>
+          <label class="form-field-label">Hình ảnh sản phẩm (Tùy chọn)</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+            <input
+              type="text"
+              id="new-prod-image-url"
+              class="form-input"
+              placeholder="Nhập đường dẫn (VD: image/Cá hồi tươi Nauy.png) hoặc chọn tệp bên cạnh"
+              data-action="preview-new-prod-url"
+            />
+            <label class="btn-dispatch" style="cursor:pointer;padding:10px 14px;white-space:nowrap;">
+              📁 Chọn ảnh từ máy
+              <input
+                type="file"
+                id="new-prod-image-file"
+                accept="image/*"
+                data-action="upload-new-prod-image"
+                style="display:none;"
+              />
+            </label>
+          </div>
+
+          <div id="new-prod-image-preview-wrap" class="hidden" style="margin-top:8px;display:flex;align-items:center;gap:12px;background:var(--bg-cream);padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-cream);">
+            <img id="new-prod-image-preview" src="" alt="Xem trước ảnh" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border-cream);" />
+            <div style="flex:1;font-size:12px;color:var(--text-muted);" id="new-prod-image-status">Đã chọn ảnh sản phẩm</div>
+            <button type="button" class="mini-cart-remove" data-action="clear-new-prod-image" title="Xóa ảnh">✕</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:4px;">Đăng bán lên Emily Food</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Butcher Print Slip Modal -->
+  <div id="slip-modal" class="modal-backdrop hidden">
+    <div class="modal-card md">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:700;">Phiếu Sơ Chế &amp; Giao Nhận</h3>
+        <button type="button" class="modal-close-btn" data-action="close-slip-modal">✕</button>
+      </div>
+
+      <div id="printable-slip-area" class="butcher-slip-box"></div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="button" class="btn-primary" style="flex:1;" data-action="trigger-window-print">🖨️ In phiếu ngay</button>
+        <button type="button" class="btn-dark-sm" data-action="copy-slip-text">📋 Sao chép nội dung</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -814,7 +814,6 @@
               </div>
               ${visualContent}
               <div class="badge-stock-bottom">
-                <span class="lot-pill">${p.sellMode === "weight" ? "500g / 1kg" : p.packLabel || "Chuẩn khay"}</span>
                 <span class="stock-pill ${isOut ? "out" : isLow ? "low" : ""}">${stockText}</span>
               </div>
             </div>
@@ -926,13 +925,16 @@
     if (!prod || prod.stock <= 0) return;
 
     const isWeight = prod.sellMode === "weight";
-    const factor = isWeight ? weightFactor : 1;
-    const stockDeduction = isWeight ? weightFactor : 1;
+    const normalizedWeight = Math.round((Number(weightFactor) || 0.5) * 10) / 10;
+    const factor = isWeight ? normalizedWeight : 1;
+    const stockDeduction = isWeight ? normalizedWeight : 1;
     const lineUnitPrice = Math.round(prod.price * factor);
+    const formattedWeight =
+      normalizedWeight >= 1
+        ? `${Number(normalizedWeight.toFixed(1))} kg`
+        : `${Math.round(normalizedWeight * 1000)}g`;
     const specLabel = isWeight
-      ? weightFactor === 0.5
-        ? "Gói 500g"
-        : "Khay 1 KG"
+      ? formattedWeight
       : prod.packLabel || (prod.sellMode === "tray" ? "1 Khay" : "1 Gói");
 
     const existing = state.cart.find(
@@ -963,9 +965,33 @@
       });
     }
 
-    saveCartLocal();
+   
+   saveCartLocal();
     renderCartUI();
     showToast(t("toast_added"));
+  }
+
+  function updateModalWeightPreview(prod) {
+    if (!prod || prod.sellMode !== "weight") return;
+    const maxKg = Math.max(0.1, Math.min(5.0, Math.floor(Number(prod.stock || 5) * 10) / 10));
+    const w = Math.max(0.1, Math.min(maxKg, Math.round((Number(state.modalWeight) || 0.5) * 10) / 10));
+    state.modalWeight = w;
+    const grams = Math.round(w * 1000);
+    const lineTotal = Math.round(prod.price * w * (state.modalQty || 1));
+
+    const kgEl = document.getElementById("modal-slider-kg-text");
+    const priceEl = document.getElementById("modal-slider-price-text");
+    const sliderEl = document.getElementById("modal-weight-slider");
+
+    if (kgEl) kgEl.innerHTML = `${w.toFixed(1)} kg <small>(${grams}g)</small>`;
+    if (priceEl) priceEl.textContent = formatVND(lineTotal);
+    if (sliderEl && parseFloat(sliderEl.value) !== w) sliderEl.value = w.toFixed(1);
+
+    document.querySelectorAll(".weight-preset-btn").forEach((btn) => {
+      const btnW = parseFloat(btn.getAttribute("data-weight"));
+      btn.disabled = btnW > maxKg;
+      btn.classList.toggle("active", btnW === w);
+    });
   }
 
   function openProductModal(productId) {
@@ -1006,18 +1032,43 @@
         </div>
       `;
     } else {
-      state.modalWeight = 0.5;
-      weightLabel.textContent = t("modal_weight_label");
+      const maxSliderKg = Math.max(0.5, Math.min(5.0, Math.floor(Number(prod.stock || 5) * 10) / 10));
+      state.modalWeight = Math.min(0.5, maxSliderKg);
+      weightLabel.textContent =
+        state.lang === "en"
+          ? "1. Slide to choose weight (kg):"
+          : "1. Kéo thanh trượt chọn khối lượng (kg):";
+      const initGrams = Math.round(state.modalWeight * 1000);
       weightGrid.innerHTML = `
-        <button type="button" id="weight-opt-500" class="weight-option-btn active" data-action="select-modal-weight" data-weight="0.5">
-          <div style="font-weight:700;font-size:13.5px;">Gói 500g (0.5 KG)</div>
-          <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price * 0.5)}</div>
-        </button>
-        <button type="button" id="weight-opt-1000" class="weight-option-btn" data-action="select-modal-weight" data-weight="1">
-          <div style="font-weight:700;font-size:13.5px;">Khay 1 KG (1.0 KG)</div>
-          <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price)}</div>
-        </button>
+        <div class="weight-slider-box">
+          <div class="weight-slider-header">
+            <span id="modal-slider-kg-text" class="weight-slider-kg">${state.modalWeight.toFixed(1)} kg <small>(${initGrams}g)</small></span>
+            <span id="modal-slider-price-text" class="weight-slider-subtotal">${formatVND(Math.round(prod.price * state.modalWeight))}</span>
+          </div>
+          <input
+            type="range"
+            id="modal-weight-slider"
+            class="weight-range-input"
+            min="0.1"
+            max="${maxSliderKg.toFixed(1)}"
+            step="0.1"
+            value="${state.modalWeight.toFixed(1)}"
+            data-action="slide-modal-weight"
+          />
+          <div class="weight-slider-bounds">
+            <span>0.1 kg (100g)</span>
+            <span>${(maxSliderKg / 2).toFixed(1)} kg</span>
+            <span>${maxSliderKg.toFixed(1)} kg</span>
+          </div>
+          <div class="weight-preset-row">
+            <button type="button" class="weight-preset-btn" data-action="select-modal-weight" data-weight="0.3">300g</button>
+            <button type="button" class="weight-preset-btn active" data-action="select-modal-weight" data-weight="0.5">500g</button>
+            <button type="button" class="weight-preset-btn" data-action="select-modal-weight" data-weight="1">1 kg</button>
+            <button type="button" class="weight-preset-btn" data-action="select-modal-weight" data-weight="2">2 kg</button>
+          </div>
+        </div>
       `;
+      updateModalWeightPreview(prod);
     }
 
     const cutSelect = document.getElementById("modal-cut-select");
@@ -1433,9 +1484,9 @@
     }
 
     if (action === "select-modal-weight") {
-      state.modalWeight = parseFloat(target.getAttribute("data-weight"));
-      document.getElementById("weight-opt-500")?.classList.toggle("active", state.modalWeight === 0.5);
-      document.getElementById("weight-opt-1000")?.classList.toggle("active", state.modalWeight === 1);
+      state.modalWeight = parseFloat(target.getAttribute("data-weight")) || 0.5;
+      const prod = state.products.find((p) => p.id === state.activeProductModalId);
+      updateModalWeightPreview(prod);
       return;
     }
 
@@ -1443,6 +1494,8 @@
       const delta = parseInt(target.getAttribute("data-delta"), 10);
       state.modalQty = Math.max(1, state.modalQty + delta);
       document.getElementById("modal-qty-display").textContent = state.modalQty;
+      const prod = state.products.find((p) => p.id === state.activeProductModalId);
+      updateModalWeightPreview(prod);
       return;
     }
 
@@ -1726,6 +1779,12 @@
     if (action === "price-slide") {
       state.pendingPrice = Number(e.target.value);
       document.getElementById("price-slider-value").textContent = formatVND(state.pendingPrice);
+    }
+
+    if (action === "slide-modal-weight") {
+      state.modalWeight = parseFloat(e.target.value) || 0.5;
+      const prod = state.products.find((p) => p.id === state.activeProductModalId);
+      updateModalWeightPreview(prod);
     }
 
     if (action === "mgr-inv-search") {

@@ -1804,3 +1804,83 @@ button {
 .modal-card .stock-pill {
   display: none !important;
 }
+
+/* ==========================================================================
+   WEIGHT SLIDER IN PRODUCT CUSTOMIZATION MODAL
+   ========================================================================== */
+.weight-slider-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: var(--bg-cream, #faf7f2);
+  border: 1px solid var(--border-cream, #e5ddd0);
+  border-radius: var(--radius-md, 12px);
+  padding: 14px 16px;
+}
+
+.weight-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.weight-slider-kg {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-charcoal, #1e2220);
+}
+
+.weight-slider-kg small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted, #5a615d);
+}
+
+.weight-slider-subtotal {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--accent-wine, #7a1c24);
+}
+
+.weight-range-input {
+  width: 100%;
+  accent-color: var(--accent-wine, #7a1c24);
+  cursor: pointer;
+  height: 6px;
+}
+
+.weight-slider-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted, #5a615d);
+  margin-top: 4px;
+}
+
+.weight-preset-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.weight-preset-btn {
+  flex: 1;
+  min-width: 58px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--border-cream, #e5ddd0);
+  background: #ffffff;
+  color: var(--text-charcoal, #1e2220);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weight-preset-btn.active,
+.weight-preset-btn:hover {
+  background: var(--accent-wine, #7a1c24);
+  color: #ffffff;
+  border-color: var(--accent-wine, #7a1c24);
+}

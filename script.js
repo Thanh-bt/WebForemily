@@ -1,154 +1,37 @@
 (function () {
   "use strict";
 
-  // =========================================================================
-  // 1. DỮ LIỆU MẶC ĐỊNH (SẢN PHẨM, DANH MỤC, CẤU HÌNH, SONG NGỮ VI / EN)
-  // =========================================================================
-  const DEFAULT_PRODUCTS = [
-    {
-      id: "ef-01",
-      name: { vi: "Thăn Ngoại Bò Wagyu A5 Miyazaki", en: "Miyazaki A5 Wagyu Striploin" },
-      category: "beef",
-      origin: "Nhật Bản",
-      sellMode: "weight",
-      packLabel: "",
-      price: 3200000,
-      oldPrice: 3500000,
-      stock: 12,
-      image: "",
-      desc: {
-        vi: "Vân mỡ cẩm thạch BMS 10-12 tan chảy, cắt steak chuẩn độ dày 2.5cm.",
-        en: "BMS 10-12 marbling, custom cut 2.5cm steak."
-      }
-    },
-    {
-      id: "ef-02",
-      name: { vi: "Cá Hồi Na Uy Sashimi Cắt Khay", en: "Norwegian Sashimi Salmon Tray" },
-      category: "seafood",
-      origin: "Na Uy",
-      sellMode: "tray",
-      packLabel: "Khay 300g",
-      price: 340000,
-      oldPrice: null,
-      stock: 20,
-      image: "",
-      desc: {
-        vi: "Phi lê cá hồi tươi ướp lạnh chuẩn Sashimi, đóng khay hút chân không 300g.",
-        en: "Sashimi-grade fresh salmon fillet, vacuum-sealed 300g tray."
-      }
-    },
-    {
-      id: "ef-03",
-      name: { vi: "Thăn Nội Bò Mỹ USDA Prime Tenderloin", en: "USDA Prime Beef Tenderloin" },
-      category: "beef",
-      origin: "Hoa Kỳ",
-      sellMode: "weight",
-      packLabel: "",
-      price: 1650000,
-      oldPrice: 1850000,
-      stock: 15,
-      image: "",
-      desc: {
-        vi: "Phần thịt mềm nhất của con bò Mỹ ngũ cốc, lý tưởng cho áp chảo Rossini.",
-        en: "Tenderest cut of grain-fed US Prime beef, ideal for pan-seared steak."
-      }
-    },
-    {
-      id: "ef-04",
-      name: { vi: "Chả Giò Nấm Truffle Chay Thủ Công", en: "Artisanal Truffle Mushroom Vegan Rolls" },
-      category: "vegetarian",
-      origin: "Việt Nam",
-      sellMode: "fixed",
-      packLabel: "Hộp 500g (12 cuốn)",
-      price: 185000,
-      oldPrice: null,
-      stock: 25,
-      image: "",
-      desc: {
-        vi: "Nấm hương rừng, nấm đùi gà kết hợp dầu nấm Truffle đen, giòn rụm tự nhiên.",
-        en: "Forest shiitake & king oyster mushrooms infused with black truffle oil."
-      }
-    },
-    {
-      id: "ef-05",
-      name: { vi: "Set Bò Lúc Lắc Sốt Tiêu Đen Ướp Sẵn", en: "Marinated Black Pepper Shaking Beef Kit" },
-      category: "ready-to-cook",
-      origin: "Úc",
-      sellMode: "tray",
-      packLabel: "Khay 450g",
-      price: 295000,
-      oldPrice: 330000,
-      stock: 18,
-      image: "",
-      desc: {
-        vi: "Thăn vai bò Úc cắt vuông 2cm, kèm gói sốt tiêu đen Phú Quốc & bơ lạt.",
-        en: "Diced Australian chuck roll with Phu Quoc black pepper sauce & butter."
-      }
-    },
-    {
-      id: "ef-06",
-      name: { vi: "Cá Tuyết Đen Đại Tây Dương Phi Lê", en: "Atlantic Black Cod Fillet" },
-      category: "seafood",
-      origin: "Na Uy",
-      sellMode: "fixed",
-      packLabel: "Miếng 250g",
-      price: 420000,
-      oldPrice: null,
-      stock: 14,
-      image: "",
-      desc: {
-        vi: "Thịt cá trắng ngần, béo ngậy giàu Omega-3, hút chân không từng miếng 250g.",
-        en: "Snow-white flaky fillet rich in Omega-3, individually vacuum-packed 250g."
-      }
-    }
-  ];
-
-  const CATEGORIES = [
-    { id: "all", vi: "Tất cả sản phẩm", en: "All Products" },
-    { id: "seafood", vi: "Seafood", en: "Seafood" },
-    { id: "beef", vi: "Thịt Bò", en: "Premium Beef" },
-    { id: "vegetarian", vi: "Thực phẩm chay", en: "Vegetarian Food" },
-    { id: "ready-to-cook", vi: "Ready to cook", en: "Ready to Cook" }
-  ];
-
-  const CUT_OPTIONS = {
-    vi: [
-      "Không (Giữ nguyên khối / nguyên con)",
-      "Cắt lát Steak dày 2.5cm",
-      "Thái lát mỏng (Lẩu / Nướng)",
-      "Phi lê Sashimi rút xương"
-    ],
-    en: [
-      "None (Keep whole)",
-      "Steak cut (2.5cm thick)",
-      "Thinly sliced (Hotpot / BBQ)",
-      "Deboned Sashimi fillet"
-    ]
-  };
-
-  const DEFAULT_SETTINGS = {
-    storeName: "Emily Food",
-    storeAddress: "Số 18 Đường Thảo Điền, Phường Thảo Điền, TP. Thủ Đức, TP.HCM",
-    storeHotline: "028 3744 2565",
-    storeHours: "08:00 – 19:00 (Thứ 2 – Chủ Nhật)",
-    mgrZalo: "0909123456",
-    mgrEmail: "quanly@emilyfood.vn",
-    mgrPassword: "admin123",
-    storageMode: "local", // "local" | "firebase" | "server_api"
-    firebaseConfigJson: "",
-    serverApiUrl: ""
-  };
-
+  /* --------------------------------------------------------------------
+     1. BILINGUAL DICTIONARY (VI / EN)
+     -------------------------------------------------------------------- */
   const I18N = {
     vi: {
+      top_cold_badge: "❄️ Chuỗi lạnh chuẩn 0°C – 4°C",
       nav_home: "Trang chủ",
       nav_products: "Sản phẩm",
       nav_categories: "Danh mục",
-      nav_quality: "Chất lượng",
+      cat_all: "Tất cả sản phẩm",
+      cat_seafood: "Seafood",
+      cat_beef: "Thịt Bò",
+      cat_vegetarian: "Thực phẩm chay",
+      cat_rtc: "Ready to cook",
       cart_btn: "Giỏ hàng",
-      search_placeholder: "Tìm Wagyu, Cá hồi, Đồ chay...",
-      mobile_filter_btn: "Danh mục & Bộ lọc sản phẩm",
+      search_placeholder: "Tìm Wagyu, Seafood, Chay...",
+      hero_kicker: "CHUẨN MỰC BOUTIQUE NHẬP KHẨU CHÍNH NGẠCH",
+      hero_title: "Tinh Hoa Thực Phẩm Thượng Hạng & Bữa Ăn Tiện Lợi Chuẩn Vị",
+      hero_desc:
+        "Tuyển chọn khắt khe Hải sản tươi ngon, Thịt Bò Wagyu thượng hạng, Thực phẩm chay hữu cơ cùng các set Ready to cook sơ chế nghệ nhân — giao lạnh hỏa tốc trong 2 giờ.",
+      hero_cta_shop: "Khám phá thực đơn hôm nay",
+      hero_cta_quality: "Tiêu chuẩn chuỗi lạnh 0°C",
+      hero_feat1_t: "100% Nguồn Gốc Minh Bạch",
+      hero_feat1_d: "Đầy đủ C/O kiểm dịch & chứng nhận nhập khẩu chính ngạch",
+      hero_feat2_t: "Sơ Chế Chuẩn Nghệ Nhân",
+      hero_feat2_d: "Cắt steak, thái lẩu, đóng khay hút chân không theo yêu cầu",
+      hero_feat3_t: "Giao Lạnh Hỏa Tốc 2 Giờ",
+      hero_feat3_d: "Đóng gói túi giữ nhiệt & đá gel chuyên dụng giữ trọn vị tươi",
+      mobile_filter_btn: "Bộ lọc & Giỏ hàng",
       sidebar_cart_title: "Giỏ Hàng Của Bạn",
+      cart_empty_short: "Giỏ hàng của bạn đang trống.",
       cart_subtotal: "Tạm tính:",
       sidebar_checkout_btn: "Xem giỏ & Đặt hàng",
       sidebar_cat_title: "Danh Mục Sản Phẩm",
@@ -163,58 +46,336 @@
       empty_title: "Không tìm thấy sản phẩm phù hợp",
       empty_desc: "Vui lòng thử nới rộng khoảng giá, xóa từ khóa tìm kiếm hoặc chọn danh mục khác.",
       btn_view_all: "Xem tất cả sản phẩm",
-      modal_weight_label: "1. Chọn khối lượng muốn mua:",
+      quality_kicker: "CAM KẾT CHẤT LƯỢNG EMILY FOOD",
+      quality_title: "Tiêu Chuẩn Tuyển Chọn & Bảo Quản Khắt Khe",
+      q1_title: "Nhập Khẩu Chính Ngạch",
+      q1_desc: "100% sản phẩm có đầy đủ giấy chứng nhận xuất xứ (C/O), kiểm dịch vệ sinh an toàn thực phẩm.",
+      q2_title: "Chuỗi Lạnh Khép Kín 0°C",
+      q2_desc: "Duy trì nhiệt độ lý tưởng từ kho mát trung tâm đến tay khách hàng bằng thùng giữ nhiệt & đá gel.",
+      q3_title: "Sơ Chế Nghệ Nhân Miễn Phí",
+      q3_desc: "Đội ngũ đầu bếp hỗ trợ cắt độ dày steak, thái lát lẩu nướng hoặc đóng khay hút chân không tiện lợi.",
+      footer_desc:
+        "Cửa hàng thực phẩm thượng hạng chuyên cung cấp Hải sản, Thịt Bò nhập khẩu, Thực phẩm chay và các set Ready to cook chuẩn vị nhà hàng.",
+      footer_store_heading: "Thông Tin Cửa Hàng",
+      footer_policy_heading: "Dịch Vụ & Chính Sách",
+      footer_pol1: "• Giao lạnh hỏa tốc 2H nội thành TP.HCM",
+      footer_pol2: "• Miễn phí sơ chế & đóng gói giữ nhiệt",
+      footer_pol3: "• Đổi trả 100% nếu sản phẩm không đạt chuẩn tươi ngon",
+      footer_pol4: "• Hỗ trợ thanh toán COD & chuyển khoản VietQR",
+      mgr_portal_link: "Quản trị nội bộ",
+      modal_weight_label: "1. Chọn quy cách trọng lượng:",
       modal_cut_label: "2. Yêu cầu sơ chế (Miễn phí):",
+      modal_note_placeholder: "Ghi chú thêm (VD: Hút chân không từng khay 500g...)",
       btn_add_cart: "Thêm vào giỏ hàng",
+      drawer_cart_title: "Giỏ Hàng & Thanh Toán",
+      order_ok_title: "Đặt hàng thành công!",
+      order_continue: "Tiếp tục mua sắm",
       checkout_heading: "Thông Tin Giao Nhận Chuẩn Lạnh",
       deliv_express: "⚡ Giao hỏa tốc 2H",
       deliv_pickup: "🏪 Nhận tại cửa hàng",
+      chk_name_ph: "Họ và tên người nhận *",
+      chk_phone_ph: "Số điện thoại liên hệ *",
+      chk_addr_ph: "Địa chỉ nhận hàng chi tiết (Số nhà, đường, phường/quận) *",
+      chk_note_ph: "Ghi chú giao hàng (khung giờ nhận, gọi trước khi giao...)",
       pay_label: "Phương thức thanh toán:",
+      pay_cod: "Thanh toán khi nhận hàng (COD)",
+      pay_vietqr: "Chuyển khoản nhanh VietQR (Hiển thị mã QR ngay)",
       cold_pack_label: "Đóng gói túi giữ nhiệt & đá gel:",
       free_label: "Miễn phí",
       total_label: "Tổng thanh toán:",
-      btn_confirm_order: "Xác nhận đặt hàng"
+      btn_confirm_order: "Xác nhận đặt hàng",
+      cart_empty_drawer: "Chưa có sản phẩm nào trong giỏ hàng của bạn.",
+      results_count: "Hiển thị {count} trên {total} sản phẩm",
+      in_stock: "Còn {stock}",
+      out_of_stock: "Tạm hết hàng",
+      quick_add: "+ Thêm nhanh",
+      customize_btn: "Tùy chọn",
+      toast_added: "✓ Đã thêm vào giỏ hàng!",
+      toast_stock_limit: "⚠️ Vượt quá số lượng tồn kho hiện tại ({stock})!",
+      chip_category: "Danh mục",
+      chip_price: "Giá ≤ {price}",
+      chip_search: "Từ khóa: \"{q}\"",
+      order_summary_tpl: "Mã đơn {code} đã được ghi nhận. Bộ phận sơ chế Emily Food sẽ liên hệ xác nhận trong ít phút."
     },
     en: {
+      top_cold_badge: "❄️ Strict 0°C – 4°C Cold-Chain",
       nav_home: "Home",
       nav_products: "Products",
       nav_categories: "Categories",
-      nav_quality: "Quality",
+      cat_all: "All Products",
+      cat_seafood: "Seafood",
+      cat_beef: "Premium Beef",
+      cat_vegetarian: "Vegetarian Food",
+      cat_rtc: "Ready to Cook",
       cart_btn: "Cart",
-      search_placeholder: "Search Wagyu, Salmon, Vegan...",
-      mobile_filter_btn: "Categories & Product Filters",
-      sidebar_cart_title: "Your Cart",
+      search_placeholder: "Search Wagyu, Seafood, Vegan...",
+      hero_kicker: "CERTIFIED BOUTIQUE FINE FOODS",
+      hero_title: "Exquisite Fine Foods & Chef-Crafted Ready-to-Cook Meals",
+      hero_desc:
+        "Curated fresh Seafood, authentic Japanese & US Wagyu Beef, organic Vegetarian delicacies, and artisanal Ready-to-Cook meal kits — 2-hour chilled delivery.",
+      hero_cta_shop: "Explore Today's Menu",
+      hero_cta_quality: "0°C Cold-Chain Standard",
+      hero_feat1_t: "100% Traceable Origin",
+      hero_feat1_d: "Full C/O quarantine & official import certifications",
+      hero_feat2_t: "Artisanal Preparation",
+      hero_feat2_d: "Custom steak cuts, hotpot slices & vacuum-sealed trays",
+      hero_feat3_t: "2-Hour Chilled Delivery",
+      hero_feat3_d: "Insulated thermal bags & gel ice packs lock in peak freshness",
+      mobile_filter_btn: "Filters & Cart",
+      sidebar_cart_title: "Your Shopping Cart",
+      cart_empty_short: "Your cart is currently empty.",
       cart_subtotal: "Subtotal:",
-      sidebar_checkout_btn: "View Cart & Checkout",
+      sidebar_checkout_btn: "Review Cart & Checkout",
       sidebar_cat_title: "Product Categories",
-      sidebar_price_title: "Price Filter",
+      sidebar_price_title: "Filter by Price",
       price_label: "Max price:",
       btn_filter: "Apply Filter",
       btn_reset: "Reset",
       sort_label: "Sort by:",
-      sort_default: "Featured",
+      sort_default: "Featured / Default",
       sort_price_asc: "Price: Low to High",
       sort_price_desc: "Price: High to Low",
       empty_title: "No matching products found",
       empty_desc: "Please widen your price range, clear search keywords, or choose another category.",
       btn_view_all: "View all products",
-      modal_weight_label: "1. Select weight to purchase:",
-      modal_cut_label: "2. Preparation request (Free):",
+      quality_kicker: "EMILY FOOD QUALITY PROMISE",
+      quality_title: "Rigorous Sourcing & Cold-Chain Standards",
+      q1_title: "Certified Imports",
+      q1_desc: "100% of items carry official Certificate of Origin (C/O) and food safety in ection records.",
+      q2_title: "Closed 0°C Cold-Chain",
+      q2_desc: "Maintained at optimal temperature from our cold room to your doorstep with thermal packs.",
+      q3_title: "Complimentary Custom Prep",
+      q3_desc: "Our chefs cut steaks to thickness, slice for hotpot/BBQ, or vacuum-pack to your preference.",
+      footer_desc:
+        "Boutique fine food purveyor specializing in Seafood, imported Wagyu Beef, Vegetarian delicacies, and chef-prepped Ready-to-Cook kits.",
+      footer_store_heading: "Store Information",
+      footer_policy_heading: "Service & Policies",
+      footer_pol1: "• 2H express chilled delivery across HCMC",
+      footer_pol2: "• Complimentary custom prep & thermal packing",
+      footer_pol3: "• 100% freshness guarantee & replacement policy",
+      footer_pol4: "• Supports COD & instant VietQR bank transfer",
+      mgr_portal_link: "Manager Portal",
+      modal_weight_label: "1. Select Pack Weight:",
+      modal_cut_label: "2. Preparation Style (Complimentary):",
+      modal_note_placeholder: "Extra notes (e.g., Vacuum seal in 500g packs...)",
       btn_add_cart: "Add to Cart",
+      drawer_cart_title: "Shopping Cart & Checkout",
+      order_ok_title: "Order Placed Successfully!",
+      order_continue: "Continue Shopping",
       checkout_heading: "Cold-Chain Delivery Information",
       deliv_express: "⚡ 2H Express Delivery",
       deliv_pickup: "🏪 Store Pickup",
-      pay_label: "Payment method:",
+      chk_name_ph: "Recipient Full Name *",
+      chk_phone_ph: "Contact Phone Number *",
+      chk_addr_ph: "Detailed Delivery Address *",
+      chk_note_ph: "Delivery notes (preferred time slot, call upon arrival...)",
+      pay_label: "Payment Method:",
+      pay_cod: "Cash on Delivery (COD)",
+      pay_vietqr: "Instant VietQR Transfer (Show QR immediately)",
       cold_pack_label: "Thermal bag & gel ice pack:",
       free_label: "Free",
-      total_label: "Total payment:",
-      btn_confirm_order: "Confirm Order"
+      total_label: "Total Payment:",
+      btn_confirm_order: "Confirm Order",
+      cart_empty_drawer: "There are no items in your shopping cart yet.",
+      results_count: "Showing {count} of {total} products",
+      in_stock: "{stock} in stock",
+      out_of_stock: "Out of stock",
+      quick_add: "+ Quick Add",
+      customize_btn: "Options",
+      toast_added: "✓ Added to your cart!",
+      toast_stock_limit: "⚠️ Exceeds available stock ({stock})!",
+      chip_category: "Category",
+      chip_price: "Price ≤ {price}",
+      chip_search: "Search: \"{q}\"",
+      order_summary_tpl: "Order {code} has been received. Our Emily Food team will confirm shortly."
     }
   };
 
-  // =========================================================================
-  // 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ TỰ ĐỘNG (LOCAL / FIREBASE / SERVER API)
-  // =========================================================================
+  /* --------------------------------------------------------------------
+     2. DEFAULT SETTINGS, PRODUCTS & APPLICATION STATE
+     (Điền thông tin Firebase & VietQR tại đây trước khi đưa lên mạng)
+     -------------------------------------------------------------------- */
+  const DEFAULT_SETTINGS = {
+    storeName: "Emily Food",
+    address: "Số 18 Đường Thảo Điền, Phường Thảo Điền, TP. Thủ Đức, TP.HCM",
+    hotline: "028 3744 2565",
+    hours: "08:00 – 19:00 (Thứ 2 – Chủ Nhật)",
+    mgrZalo: "0909123456",
+    mgrEmail: "quanly@emilyfood.vn",
+    mgrPassword: "admin123",
+    bankId: "VCB",
+    bankAcc: "",
+    bankOwner: "EMILY FOOD",
+    // Đổi thành "firebase" và dán firebaseConfig JSON vào firebaseJson khi đưa web lên hosting
+    storageMode: "local",
+    firebaseJson: "",
+    serverApiUrl: ""
+  };
+
+  const CATEGORIES = [
+    { id: "all", i18nKey: "cat_all" },
+    { id: "seafood", i18nKey: "cat_seafood" },
+    { id: "beef", i18nKey: "cat_beef" },
+    { id: "vegetarian", i18nKey: "cat_vegetarian" },
+    { id: "ready-to-cook", i18nKey: "cat_rtc" }
+  ];
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: "ef-beef-01",
+      category: "beef",
+      emoji: "🥩",
+      image: "",
+      sellMode: "weight",
+      packLabel: "",
+      origin: { vi: "Nhật Bản", en: "Japan" },
+      name: {
+        vi: "Thăn Ngoại Bò Wagyu A5 Miyazaki",
+        en: "Miyazaki A5 Wagyu Striploin"
+      },
+      desc: {
+        vi: "Vân mỡ cẩm thạch BMS 10–12 tan chảy ngay đầu lưỡi, cắt steak chuẩn độ dày 2.5cm.",
+        en: "BMS 10–12 marbling that melts on the palate, custom cut into 2.5cm steaks."
+      },
+      price: 3200000,
+      oldPrice: 3500000,
+      stock: 12,
+      cuts: {
+        vi: ["Cắt Steak dày 2.5cm", "Thái lát mỏng nướng Yakiniku", "Để nguyên khối (Whole)"],
+        en: ["2.5cm Thick Steak Cut", "Thin Yakiniku BBQ Slices", "Whole Block"]
+      }
+    },
+    {
+      id: "ef-sea-01",
+      category: "seafood",
+      emoji: "🐟",
+      image: "",
+      sellMode: "tray",
+      packLabel: "Khay 300g",
+      origin: { vi: "Na Uy", en: "Norway" },
+      name: {
+        vi: "Cá Hồi Na Uy Tươi Chuẩn Sashimi",
+        en: "Norwegian Sashimi-Grade Salmon Fillet"
+      },
+      desc: {
+        vi: "Phi lê cá hồi tươi ướp lạnh bay trực tiếp từ Na Uy, đóng khay hút chân không 300g.",
+        en: "Air-flown fresh Norwegian salmon fillet, vacuum-sealed in 300g sashimi trays."
+      },
+      price: 340000,
+      oldPrice: null,
+      stock: 20,
+      cuts: {
+        vi: ["Không (Đóng khay tiêu chuẩn)", "Cắt lát Sashimi sẵn"],
+        en: ["None (Standard Tray)", "Pre-sliced for Sashimi"]
+      }
+    },
+    {
+      id: "ef-beef-02",
+      category: "beef",
+      emoji: "🥩",
+      image: "",
+      sellMode: "weight",
+      packLabel: "",
+      origin: { vi: "Hoa Kỳ", en: "USA" },
+      name: {
+        vi: "Thăn Nội Bò Mỹ USDA Prime Tenderloin",
+        en: "USDA Prime Beef Tenderloin"
+      },
+      desc: {
+        vi: "Phần thịt mềm nhất của bò Mỹ ăn ngũ cốc, lý tưởng cho món áp chảo Rossini.",
+        en: "Tenderest cut of grain-fed US Prime beef, ideal for pan-seared filet mignon."
+      },
+      price: 1650000,
+      oldPrice: 1850000,
+      stock: 15,
+      cuts: {
+        vi: ["Cắt Filet Mignon 3cm", "Thái lát lúc lắc", "Để nguyên khối"],
+        en: ["3cm Filet Mignon Cut", "Diced Cubes", "Whole Tenderloin"]
+      }
+    },
+    {
+      id: "ef-sea-02",
+      category: "seafood",
+      emoji: "🦐",
+      image: "",
+      sellMode: "fixed",
+      packLabel: "Hộp 500g",
+      origin: { vi: "Canada", en: "Canada" },
+      name: {
+        vi: "Sò Điệp Nhật Hokkaido Size Đại",
+        en: "Jumbo Hokkaido Scallops"
+      },
+      desc: {
+        vi: "Cồi sò điệp trắng ngần, ngọt thanh tự nhiên, cấp đông sâu IQF giữ trọn độ giòn.",
+        en: "Sweet, firm wild-caught Hokkaido scallops, IQF flash-frozen to lock in ocean sweetness."
+      },
+      price: 590000,
+      oldPrice: 650000,
+      stock: 18,
+      cuts: {
+        vi: ["Không (Hộp tiêu chuẩn 500g)"],
+        en: ["None (Standard 500g Box)"]
+      }
+    },
+    {
+      id: "ef-veg-01",
+      category: "vegetarian",
+      emoji: "🥗",
+      image: "",
+      sellMode: "fixed",
+      packLabel: "Hộp 500g (12 cuốn)",
+      origin: { vi: "Đà Lạt & Emily Kitchen", en: "Da Lat & Emily Kitchen" },
+      name: {
+        vi: "Chả Giò Nấm Truffle Đen Chay Thủ Công",
+        en: "Artisanal Black Truffle Mushroom Vegan Rolls"
+      },
+      desc: {
+        vi: "Nấm hương rừng, nấm đùi gà Đà Lạt hòa quyện dầu nấm Truffle đen — chiên giòn rụm.",
+        en: "Da Lat king oyster & shiitake mushrooms infused with black truffle oil — crispy perfection."
+      },
+      price: 185000,
+      oldPrice: null,
+      stock: 25,
+      cuts: {
+        vi: ["Không (Hộp đóng sẵn 12 cuốn)"],
+        en: ["None (Pre-packed 12 Rolls)"]
+      }
+    },
+    {
+      id: "ef-rtc-01",
+      category: "ready-to-cook",
+      emoji: "🍳",
+      image: "",
+      sellMode: "tray",
+      packLabel: "Set 450g (2–3 người)",
+      origin: { vi: "Bếp Emily Food", en: "Emily Food Kitchen" },
+      name: {
+        vi: "Set Bò Lúc Lắc Wagyu Ướp Sốt Tiêu Đen",
+        en: "Marinated Wagyu Shaking Beef Meal Kit"
+      },
+      desc: {
+        vi: "Thịt bò Wagyu cắt quân cờ vừa ăn, ướp sẵn sốt tiêu đen thủ công kèm rau củ Đà Lạt — nấu trong 7 phút.",
+        en: "Diced Wagyu cubes marinated in house black pepper sauce with Da Lat veggies — ready in 7 minutes."
+      },
+      price: 345000,
+      oldPrice: 390000,
+      stock: 15,
+      cuts: {
+        vi: ["Không (Đóng khay sẵn kèm sốt)"],
+        en: ["None (Complete Kit with Sauce)"]
+      }
+    }
+  ];
+
+  const STORAGE_KEYS = {
+    LANG: "ef_lang_v3",
+    PRODUCTS: "ef_products_v3",
+    CART: "ef_cart_v3",
+    ORDERS: "ef_orders_v3",
+    SETTINGS: "ef_settings_v3",
+    MGR_AUTH: "ef_mgr_auth_v3"
+  };
+
   function loadJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -226,276 +387,335 @@
     }
   }
 
-  let settings = Object.assign({}, DEFAULT_SETTINGS, loadJSON("emily_food_settings", {}));
-  let products = loadJSON("emily_food_products", DEFAULT_PRODUCTS);
-  let orders = loadJSON("emily_food_orders", []);
-  let cart = loadJSON("emily_food_cart", []);
-  let firestoreDb = null;
-
   const state = {
-    lang: localStorage.getItem("emily_food_lang") || "vi",
-    category: "all",
-    search: "",
+    lang: localStorage.getItem(STORAGE_KEYS.LANG) || "vi",
+    products: loadJSON(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+    cart: loadJSON(STORAGE_KEYS.CART, []),
+    orders: loadJSON(STORAGE_KEYS.ORDERS, []),
+    settings: Object.assign({}, DEFAULT_SETTINGS, loadJSON(STORAGE_KEYS.SETTINGS, {})),
+    isManagerAuthed: sessionStorage.getItem(STORAGE_KEYS.MGR_AUTH) === "1",
+    cloudDb: null,
+    selectedCategory: "all",
     maxPrice: 5000000,
-    sort: "default",
-    deliveryMode: "express",
-    isManagerLoggedIn: sessionStorage.getItem("ef_mgr_auth") === "1",
-    mgrTab: "inventory",
-    mgrOrderFilter: "all",
-    modalProductId: null,
+    pendingPrice: 5000000,
+    searchQuery: "",
+    sortBy: "default",
+    activeProductModalId: null,
     modalWeight: 0.5,
     modalQty: 1,
+    deliveryMode: "express",
+    mgrTab: "inventory",
+    mgrInvSearch: "",
+    mgrOrderFilter: "all",
     restockProductId: null,
-    newProdImageData: ""
+    uploadedImageBase64: "",
+    currentSlipText: ""
   };
 
-  function initCloudStorageIfConfigured() {
-    if (settings.storageMode === "firebase" && settings.firebaseConfigJson && typeof firebase !== "undefined") {
+  // Nếu DEFAULT_SETTINGS đã cấu hình sẵn Firebase trên code để triển khai bán hàng, ưu tiên kích hoạt ngay
+  if (DEFAULT_SETTINGS.storageMode === "firebase" && DEFAULT_SETTINGS.firebaseJson) {
+    state.settings.storageMode = "firebase";
+    if (!state.settings.firebaseJson) {
+      state.settings.firebaseJson = DEFAULT_SETTINGS.firebaseJson;
+    }
+  }
+
+  /* --------------------------------------------------------------------
+     3. UNIFIED AUTO-SAVE ENGINE (LOCAL / FIREBASE / SERVER API)
+     -------------------------------------------------------------------- */
+  function parseFirebaseConfig(rawInput) {
+    if (!rawInput) return null;
+    if (typeof rawInput === "object") return rawInput;
+    let cleaned = String(rawInput).trim();
+    // Hỗ trợ khi người dùng dán cả đoạn "const firebaseConfig = { ... };" từ Firebase Console
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+    try {
+      return JSON.parse(cleaned);
+    } catch (e) {
+      // Chuyển đổi key không có dấu ngoặc kép (VD: apiKey: "...") sang JSON hợp lệ
+      const normalized = cleaned
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/,\s*}/g, "}");
+      return JSON.parse(normalized);
+    }
+  }
+
+  async function initStorageEngine() {
+    updateStorageBadge();
+
+    if (state.settings.storageMode === "firebase" && state.settings.firebaseJson) {
       try {
-        const cfg = JSON.parse(settings.firebaseConfigJson);
+        const cfg = parseFirebaseConfig(state.settings.firebaseJson);
+        if (!cfg || !cfg.projectId) {
+          throw new Error("Thiếu projectId trong firebaseConfig");
+        }
+        if (typeof firebase === "undefined") {
+          throw new Error("Chưa tải được thư viện Firebase SDK");
+        }
         if (!firebase.apps.length) {
           firebase.initializeApp(cfg);
         }
-        firestoreDb = firebase.firestore();
+        state.cloudDb = firebase.firestore();
 
-        // Đồng bộ sản phẩm thời gian thực
-        firestoreDb.collection("products").onSnapshot((snap) => {
+        // 1. Lắng nghe & đồng bộ Sản phẩm theo thời gian thực
+        state.cloudDb.collection("products").onSnapshot((snap) => {
           if (!snap.empty) {
-            products = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            localStorage.setItem("emily_food_products", JSON.stringify(products));
-            renderCategories();
-            renderProducts();
-            renderManagerAll();
+            state.products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+            renderCategoriesSidebar();
+            renderProductsGrid();
+            if (state.isManagerAuthed) renderManagerPortal();
+          } else {
+            autoSaveProducts();
           }
         });
 
-        // Đồng bộ đơn hàng thời gian thực
-        firestoreDb.collection("orders").onSnapshot((snap) => {
-          orders = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-          localStorage.setItem("emily_food_orders", JSON.stringify(orders));
-          renderManagerAll();
+        // 2. Lắng nghe & đồng bộ Đơn hàng theo thời gian thực
+        state.cloudDb.collection("orders").onSnapshot((snap) => {
+          state.orders = snap.docs.map((d) => ({ code: d.id, ...d.data() }));
+          state.orders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+          if (state.isManagerAuthed) renderManagerPortal();
+        });
+
+        // 3. Lắng nghe & đồng bộ Cấu hình cửa hàng (Hotline, VietQR, Mật khẩu) đa thiết bị
+        state.cloudDb.collection("settings").doc("store_config").onSnapshot((docSnap) => {
+          if (docSnap.exists) {
+            const remoteCfg = docSnap.data() || {};
+            state.settings = Object.assign({}, state.settings, remoteCfg, {
+              storageMode: "firebase",
+              firebaseJson: state.settings.firebaseJson
+            });
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+            syncStoreInfoUI();
+          } else {
+            autoSaveSettings();
+          }
         });
       } catch (err) {
-        console.warn("Cấu hình Firebase chưa hợp lệ, dùng localStorage dự phòng:", err);
+        console.warn("Firebase config error:", err);
+        showToast("⚠️ Lỗi cấu hình Firebase: " + err.message);
       }
-    } else if (settings.storageMode === "server_api" && settings.serverApiUrl) {
-      fetch(settings.serverApiUrl)
-        .then(res => res.ok ? res.json() : null)
-        .then(data => {
-          if (data && Array.isArray(data.products)) {
-            products = data.products;
-            localStorage.setItem("emily_food_products", JSON.stringify(products));
-            renderCategories();
-            renderProducts();
-          }
-          if (data && Array.isArray(data.orders)) {
-            orders = data.orders;
-            localStorage.setItem("emily_food_orders", JSON.stringify(orders));
-          }
-          renderManagerAll();
-        })
-        .catch(err => console.warn("Không thể kết nối Server API, dùng localStorage:", err));
-    }
-  }
-
-  async function persistAllStoreData() {
-    localStorage.setItem("emily_food_products", JSON.stringify(products));
-    localStorage.setItem("emily_food_orders", JSON.stringify(orders));
-    localStorage.setItem("emily_food_settings", JSON.stringify(settings));
-
-    if (settings.storageMode === "firebase" && firestoreDb) {
+    } else if (state.settings.storageMode === "server_api" && state.settings.serverApiUrl) {
       try {
-        const batch = firestoreDb.batch();
-        products.forEach(p => {
-          batch.set(firestoreDb.collection("products").doc(String(p.id)), p);
-        });
-        orders.forEach(o => {
-          batch.set(firestoreDb.collection("orders").doc(String(o.id)), o);
-        });
-        batch.set(firestoreDb.collection("settings").doc("store_config"), settings);
-        await batch.commit();
+        const res = await fetch(state.settings.serverApiUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.products)) state.products = data.products;
+          if (Array.isArray(data.orders)) state.orders = data.orders;
+          renderCategoriesSidebar();
+          renderProductsGrid();
+          if (state.isManagerAuthed) renderManagerPortal();
+        }
       } catch (err) {
-        console.error("Lỗi đồng bộ Firebase:", err);
-      }
-    } else if (settings.storageMode === "server_api" && settings.serverApiUrl) {
-      try {
-        await fetch(settings.serverApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ products, orders, settings })
-        });
-      } catch (err) {
-        console.error("Lỗi gửi dữ liệu lên Server API:", err);
+        console.warn("Server API unreachable, using local cache.");
       }
     }
   }
 
-  function saveCart() {
-    localStorage.setItem("emily_food_cart", JSON.stringify(cart));
-  }
-
-  // =========================================================================
-  // 3. CÁC HÀM TIỆN ÍCH HIỂN THỊ
-  // =========================================================================
-  function formatVND(num) {
-    return Number(num || 0).toLocaleString("vi-VN") + " ₫";
-  }
-
-  function showToast(msg) {
-    let container = document.getElementById("toast-container") || document.querySelector(".toast-container");
-    if (!container) {
-      container = document.createElement("div");
-      container.id = "toast-container";
-      container.className = "toast-container";
-      document.body.appendChild(container);
+  function updateStorageBadge() {
+    const badge = document.getElementById("mgr-storage-badge");
+    if (!badge) return;
+    if (state.settings.storageMode === "firebase") {
+      badge.textContent = "☁️ Đang đồng bộ Đám mây (Firebase)";
+      badge.style.background = "#DBEAFE";
+      badge.style.color = "#1E40AF";
+    } else if (state.settings.storageMode === "server_api") {
+      badge.textContent = "🖥️ Tự động lưu Server API";
+      badge.style.background = "#FEF3C7";
+      badge.style.color = "#92400E";
+    } else {
+      badge.textContent = "✓ Tự động lưu (Chế độ nội bộ)";
+      badge.style.background = "#DCFCE7";
+      badge.style.color = "#166534";
     }
-    const toast = document.createElement("div");
-    toast.className = "toast-msg";
-    toast.textContent = msg;
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.style.opacity = "0";
-      toast.style.transition = "opacity 0.25s";
-      setTimeout(() => toast.remove(), 260);
-    }, 3200);
   }
 
-  function getProductUnitText(prod, lang = state.lang) {
+  async function autoSaveProducts() {
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    if (state.settings.storageMode === "firebase" && state.cloudDb) {
+      const snap = await state.cloudDb.collection("products").get();
+      const currentIds = new Set(state.products.map((p) => String(p.id)));
+      const batch = state.cloudDb.batch();
+      snap.docs.forEach((doc) => {
+        if (!currentIds.has(doc.id)) batch.delete(doc.ref);
+      });
+      state.products.forEach((item) => {
+        batch.set(state.cloudDb.collection("products").doc(String(item.id)), item);
+      });
+      await batch.commit();
+    } else if (state.settings.storageMode === "server_api" && state.settings.serverApiUrl) {
+      await fetch(state.settings.serverApiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "products", products: state.products })
+      }).catch(() => {});
+    }
+  }
+
+  async function autoSaveOrders() {
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+    if (state.settings.storageMode === "firebase" && state.cloudDb) {
+      const batch = state.cloudDb.batch();
+      state.orders.forEach((ord) => {
+        batch.set(state.cloudDb.collection("orders").doc(String(ord.code)), ord);
+      });
+      await batch.commit();
+    } else if (state.settings.storageMode === "server_api" && state.settings.serverApiUrl) {
+      await fetch(state.settings.serverApiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "orders", orders: state.orders })
+      }).catch(() => {});
+    }
+  }
+
+  async function autoSaveSettings() {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+    updateStorageBadge();
+    if (state.settings.storageMode === "firebase" && state.cloudDb) {
+      await state.cloudDb.collection("settings").doc("store_config").set(state.settings, { merge: true });
+    }
+  }
+
+  function saveCartLocal() {
+    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+  }
+
+  /* --------------------------------------------------------------------
+     4. HELPERS & FORMATTING
+     -------------------------------------------------------------------- */
+  function t(key, vars) {
+    const dict = I18N[state.lang] || I18N.vi;
+    let str = dict[key] || I18N.vi[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        str = str.replace(`{${k}}`, vars[k]);
+      });
+    }
+    return str;
+  }
+
+  function formatVND(amount) {
+    return Number(amount || 0).toLocaleString("vi-VN") + " ₫";
+  }
+
+  function getCatLabel(catId) {
+    const found = CATEGORIES.find((c) => c.id === catId);
+    return found ? t(found.i18nKey) : catId;
+  }
+
+  function getUnitLabel(prod) {
     if (prod.sellMode === "tray") {
-      return prod.packLabel ? `/ ${prod.packLabel}` : (lang === "vi" ? "/ khay" : "/ tray");
+      return prod.packLabel ? `/ ${prod.packLabel}` : state.lang === "vi" ? "/ khay" : "/ tray";
     }
     if (prod.sellMode === "fixed") {
-      return prod.packLabel ? `/ ${prod.packLabel}` : (lang === "vi" ? "/ gói cố định" : "/ fixed pack");
+      return prod.packLabel ? `/ ${prod.packLabel}` : state.lang === "vi" ? "/ gói cố định" : "/ fixed pack";
     }
     return "/ kg";
   }
 
   function getStockUnitLabel(prod) {
-    if (prod.sellMode === "tray") return "khay";
-    if (prod.sellMode === "fixed") return "gói/đv";
+    if (prod.sellMode === "tray") return state.lang === "vi" ? "khay" : "trays";
+    if (prod.sellMode === "fixed") return state.lang === "vi" ? "gói" : "packs";
     return "KG";
   }
 
-  function getCategoryLabel(catId) {
-    const found = CATEGORIES.find(c => c.id === catId);
-    return found ? found[state.lang] : catId;
+  function showToast(message) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const toast = document.createElement("div");
+    toast.className = "toast-msg";
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transition = "opacity 0.25s ease";
+      setTimeout(() => toast.remove(), 260);
+    }, 3000);
   }
 
-  function formatWeightLabel(kg, lang = state.lang) {
-    const val = Number(kg);
-    if (val < 1) {
-      return `${Math.round(val * 1000)}g (${val} kg)`;
-    }
-    return lang === "vi" ? `${val} kg` : `${val} kg`;
+  function applyLanguage() {
+    document.getElementById("lang-btn-vi")?.classList.toggle("active", state.lang === "vi");
+    document.getElementById("lang-btn-en")?.classList.toggle("active", state.lang === "en");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      el.setAttribute("placeholder", t(key));
+    });
   }
 
-  function renderProductVisualHTML(prod, large = false) {
-    const title = prod.name[state.lang] || prod.name.vi || "";
-    if (prod.image && prod.image.trim() !== "") {
-      const cls = large ? "modal-real-img" : "product-real-img";
-      return `<img src="${prod.image}" alt="${title}" class="${cls}" loading="lazy" />`;
-    }
-    const isSea = prod.category === "seafood";
-    const icon = isSea ? "🐟" : (prod.category === "vegetarian" ? "🌿" : (prod.category === "ready-to-cook" ? "🍳" : "🥩"));
-    const sellBadge = prod.sellMode === "tray"
-      ? `📦 ${prod.packLabel || (state.lang === "vi" ? "Theo khay" : "By tray")}`
-      : (prod.sellMode === "fixed"
-        ? `⚖️ ${prod.packLabel || (state.lang === "vi" ? "Cố định" : "Fixed pack")}`
-        : (state.lang === "vi" ? "🔪 Cắt theo yêu cầu" : "🔪 Custom cut"));
-
-    return `
-      <div style="padding:0 18px;text-align:center;">
-        <div style="font-size:${large ? "54px" : "38px"};margin-bottom:6px;">${icon}</div>
-        <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">${sellBadge}</div>
-      </div>
-    `;
-  }
-
-  // =========================================================================
-  // 4. ĐỒNG BỘ THÔNG TIN CỬA HÀNG & NGÔN NGỮ
-  // =========================================================================
-  function syncStoreSettingsToDOM() {
+  function syncStoreInfoUI() {
+    const s = state.settings;
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
     const setVal = (id, val) => {
       const el = document.getElementById(id);
-      if (el) el.value = val;
+      if (el) el.value = val || "";
     };
 
-    setText("top-hours-text", settings.storeHours);
-    setText("top-hotline-number", settings.storeHotline);
+    setText("top-hours-text", s.hours);
+    setText("top-hotline-number", s.hotline);
     const hotlineAnchor = document.getElementById("top-hotline-anchor");
-    if (hotlineAnchor) hotlineAnchor.href = "tel:" + settings.storeHotline.replace(/\s+/g, "");
+    if (hotlineAnchor) hotlineAnchor.href = "tel:" + s.hotline.replace(/\s+/g, "");
 
-    setText("header-store-name", settings.storeName);
-    setText("footer-store-name", settings.storeName);
-    setText("footer-copy-name", settings.storeName);
-    setText("footer-store-address", settings.storeAddress);
-    setText("footer-store-hotline", settings.storeHotline);
-    setText("footer-store-hours", settings.storeHours);
+    setText("header-store-name", s.storeName);
+    setText("footer-store-name", s.storeName);
+    setText("footer-copy-name", s.storeName);
+    setText("mgr-header-store-name", s.storeName);
+    setText("footer-store-address", s.address);
+    setText("footer-store-hotline", s.hotline);
+    setText("footer-store-hours", s.hours);
 
-    setText("pickup-single-name", settings.storeName);
-    setText("pickup-single-address", settings.storeAddress);
-    setText("pickup-single-hours", settings.storeHours);
+    setText("pickup-single-name", s.storeName);
+    setText("pickup-single-address", s.address);
+    setText("pickup-single-hours", s.hours);
 
-    setVal("cfg-store-name", settings.storeName);
-    setVal("cfg-store-address", settings.storeAddress);
-    setVal("cfg-store-hotline", settings.storeHotline);
-    setVal("cfg-store-hours", settings.storeHours);
-    setVal("cfg-mgr-zalo", settings.mgrZalo);
-    setVal("cfg-mgr-email", settings.mgrEmail);
-    setVal("cfg-mgr-password", settings.mgrPassword);
-    setVal("cfg-storage-mode", settings.storageMode || "local");
-    setVal("cfg-firebase-json", settings.firebaseConfigJson || "");
-    setVal("cfg-server-api-url", settings.serverApiUrl || "");
+    setVal("cfg-store-name", s.storeName);
+    setVal("cfg-store-address", s.address);
+    setVal("cfg-store-hotline", s.hotline);
+    setVal("cfg-store-hours", s.hours);
+    setVal("cfg-mgr-zalo", s.mgrZalo);
+    setVal("cfg-mgr-email", s.mgrEmail);
+    setVal("cfg-mgr-password", s.mgrPassword);
+    setVal("cfg-bank-id", s.bankId);
+    setVal("cfg-bank-acc", s.bankAcc);
+    setVal("cfg-bank-owner", s.bankOwner);
+    setVal("cfg-storage-mode", s.storageMode || "local");
+    setVal("cfg-firebase-json", s.firebaseJson);
+    setVal("cfg-server-api-url", s.serverApiUrl);
 
-    toggleStorageConfigFields(settings.storageMode || "local");
+    toggleStorageFields(s.storageMode || "local");
   }
 
-  function toggleStorageConfigFields(mode) {
-    document.getElementById("cfg-firebase-wrap")?.classList.toggle("hidden", mode !== "firebase");
-    document.getElementById("cfg-server-api-wrap")?.classList.toggle("hidden", mode !== "server_api");
-  }
-
-  function applyLanguage(lang) {
-    state.lang = lang;
-    localStorage.setItem("emily_food_lang", lang);
-    document.getElementById("lang-btn-vi")?.classList.toggle("active", lang === "vi");
-    document.getElementById("lang-btn-en")?.classList.toggle("active", lang === "en");
-
-    const dict = I18N[lang] || I18N.vi;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (dict[key]) el.placeholder = dict[key];
-    });
-
-    renderCategories();
-    renderProducts();
-    renderCart();
-  }
-
-  // =========================================================================
-  // 5. GIAO DIỆN KHÁCH HÀNG (ĐÃ ẨN HOÀN TOÀN TRẠNG THÁI TỒN KHO)
-  // =========================================================================
-  function renderCategories() {
+  /* --------------------------------------------------------------------
+     5. STOREFRONT RENDERING (CATEGORIES, PRODUCTS, FILTERS)
+     -------------------------------------------------------------------- */
+  function renderCategoriesSidebar() {
     const listEl = document.getElementById("sidebar-category-list");
     if (!listEl) return;
 
-    listEl.innerHTML = CATEGORIES.map(cat => {
-      const count = cat.id === "all"
-        ? products.length
-        : products.filter(p => p.category === cat.id).length;
-      const isActive = state.category === cat.id;
+    listEl.innerHTML = CATEGORIES.map((cat) => {
+      const count =
+        cat.id === "all"
+          ? state.products.length
+          : state.products.filter((p) => p.category === cat.id).length;
+      const activeClass = state.selectedCategory === cat.id ? "active" : "";
       return `
         <li>
-          <button type="button" class="cat-filter-btn ${isActive ? "active" : ""}" data-action="select-category" data-category="${cat.id}">
-            <span>${cat[state.lang]}</span>
+          <button type="button" class="cat-filter-btn ${activeClass}" data-action="select-category" data-category="${cat.id}">
+            <span>${t(cat.i18nKey)}</span>
             <span class="cat-count">${count}</span>
           </button>
         </li>
@@ -504,41 +724,60 @@
   }
 
   function getFilteredProducts() {
-    let list = products.filter(p => {
-      if (state.category !== "all" && p.category !== state.category) {
+    let list = state.products.filter((p) => {
+      if (state.selectedCategory !== "all" && p.category !== state.selectedCategory) {
         return false;
       }
       if (p.price > state.maxPrice) return false;
-
-      if (state.search) {
-        const kw = state.search.toLowerCase();
-        const matchVi = (p.name.vi || "").toLowerCase().includes(kw);
-        const matchEn = (p.name.en || "").toLowerCase().includes(kw);
-        const matchOrigin = (p.origin || "").toLowerCase().includes(kw);
-        if (!matchVi && !matchEn && !matchOrigin) return false;
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        const nameVi = (p.name.vi || "").toLowerCase();
+        const nameEn = (p.name.en || "").toLowerCase();
+        const origVi = (p.origin?.vi || "").toLowerCase();
+        const origEn = (p.origin?.en || "").toLowerCase();
+        if (!nameVi.includes(q) && !nameEn.includes(q) && !origVi.includes(q) && !origEn.includes(q)) {
+          return false;
+        }
       }
       return true;
     });
 
-    if (state.sort === "price-asc") {
+    if (state.sortBy === "price-asc") {
       list = [...list].sort((a, b) => a.price - b.price);
-    } else if (state.sort === "price-desc") {
+    } else if (state.sortBy === "price-desc") {
       list = [...list].sort((a, b) => b.price - a.price);
     }
     return list;
   }
 
-  function renderProducts() {
+  function renderProductsGrid() {
     const grid = document.getElementById("product-grid");
     const emptyBox = document.getElementById("empty-products-box");
     const countLabel = document.getElementById("results-count-label");
+    const chipsBar = document.getElementById("active-filters-bar");
     if (!grid) return;
+
+    const chips = [];
+    if (state.selectedCategory !== "all") {
+      chips.push(`<span class="filter-chip">${t("chip_category")}: ${getCatLabel(state.selectedCategory)}</span>`);
+    }
+    if (state.maxPrice < 5000000) {
+      chips.push(`<span class="filter-chip">${t("chip_price", { price: formatVND(state.maxPrice) })}</span>`);
+    }
+    if (state.searchQuery) {
+      chips.push(`<span class="filter-chip">${t("chip_search", { q: state.searchQuery })}</span>`);
+    }
+    if (chipsBar) {
+      chipsBar.innerHTML = chips.join("");
+      chipsBar.classList.toggle("hidden", chips.length === 0);
+    }
 
     const filtered = getFilteredProducts();
     if (countLabel) {
-      countLabel.textContent = state.lang === "vi"
-        ? `Hiển thị ${filtered.length} trên ${products.length} sản phẩm`
-        : `Showing ${filtered.length} of ${products.length} products`;
+      countLabel.textContent = t("results_count", {
+        count: filtered.length,
+        total: state.products.length
+      });
     }
 
     if (filtered.length === 0) {
@@ -548,364 +787,269 @@
     }
     emptyBox?.classList.add("hidden");
 
-    grid.innerHTML = filtered.map(prod => {
-      const isSea = prod.category === "seafood";
-      const unitText = getProductUnitText(prod, state.lang);
-      const discountPct = prod.oldPrice && prod.oldPrice > prod.price
-        ? Math.round((1 - prod.price / prod.oldPrice) * 100)
-        : 0;
+    grid.innerHTML = filtered
+      .map((p) => {
+        const isOut = p.stock <= 0;
+        const isLow = p.stock > 0 && p.stock <= 3;
+        const themeClass = p.category === "seafood" ? "sea-theme" : "";
+        const catClass = p.category === "seafood" ? "sea" : "";
+        const priceClass = p.category === "seafood" ? "sea" : "";
+        const discountPct =
+          p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
-      // Lưu ý: Không hiển thị stock-pill ("Còn trong kho" / "Sẵn kho") trên giao diện khách hàng
-      return `
-        <article class="product-card">
-          <div class="product-visual-box ${isSea ? "sea-theme" : ""}" data-action="open-product-modal" data-id="${prod.id}">
-            <div class="product-badges-top">
-              <span class="badge-origin">${prod.origin}</span>
-              ${discountPct > 0 ? `<span class="badge-sale">-${discountPct}%</span>` : ""}
-            </div>
-            ${renderProductVisualHTML(prod, false)}
-          </div>
+        const stockText = isOut
+          ? t("out_of_stock")
+          : t("in_stock", { stock: `${p.stock} ${getStockUnitLabel(p)}` });
 
-          <div class="product-body">
-            <div>
-              <div class="product-cat-label ${isSea ? "sea" : ""}">${getCategoryLabel(prod.category)}</div>
-              <h3 class="product-title" data-action="open-product-modal" data-id="${prod.id}">
-                ${prod.name[state.lang] || prod.name.vi}
-              </h3>
-              <p class="product-excerpt">${prod.desc[state.lang] || prod.desc.vi || ""}</p>
-            </div>
+        const visualContent = p.image
+          ? `<img src="${p.image}" alt="${p.name[state.lang] || p.name.vi}" class="product-visual-img" />`
+          : `<div style="font-size:58px;line-height:1;">${p.emoji || "🍽️"}</div>`;
 
-            <div>
-              <div class="product-price-row">
-                <span class="price-current ${isSea ? "sea" : ""}">${formatVND(prod.price)}</span>
-                <span class="price-unit">${unitText}</span>
-                ${prod.oldPrice ? `<span class="price-old">${formatVND(prod.oldPrice)}</span>` : ""}
+        return `
+          <article class="product-card">
+            <div class="product-visual-box ${themeClass}" data-action="open-product-modal" data-id="${p.id}">
+              <div class="product-badges-top">
+                <span class="badge-origin">${p.origin?.[state.lang] || p.origin?.vi || ""}</span>
+                ${discountPct > 0 ? `<span class="badge-sale">-${discountPct}%</span>` : ""}
               </div>
-
-              <div class="product-card-actions" style="margin-top:10px;">
-                <button type="button" class="btn-card-add ${isSea ? "sea" : ""}" data-action="quick-add" data-id="${prod.id}">
-                  ${state.lang === "vi" ? "+ Thêm nhanh" : "+ Quick Add"}
-                </button>
-                <button type="button" class="btn-card-custom" data-action="open-product-modal" data-id="${prod.id}">
-                  ${prod.sellMode === "weight"
-                    ? (state.lang === "vi" ? "Chọn khối lượng" : "Select weight")
-                    : (state.lang === "vi" ? "Tùy chọn" : "Options")}
-                </button>
+              ${visualContent}
+              <div class="badge-stock-bottom">
+                <span class="lot-pill">${p.sellMode === "weight" ? "500g / 1kg" : p.packLabel || "Chuẩn khay"}</span>
+                <span class="stock-pill ${isOut ? "out" : isLow ? "low" : ""}">${stockText}</span>
               </div>
             </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
 
-  function updateModalLiveSubtotal() {
-    const prod = products.find(p => p.id === state.modalProductId);
-    if (!prod) return;
+            <div class="product-body">
+              <div>
+                <div class="product-cat-label ${catClass}">${getCatLabel(p.category)}</div>
+                <h3 class="product-title" data-action="open-product-modal" data-id="${p.id}">${p.name[state.lang] || p.name.vi}</h3>
+                <p class="product-excerpt">${p.desc?.[state.lang] || p.desc?.vi || ""}</p>
+              </div>
 
-    const factor = prod.sellMode === "weight" ? state.modalWeight : 1;
-    const subtotal = Math.round(prod.price * factor * state.modalQty);
-
-    const subEl = document.getElementById("modal-live-subtotal");
-    if (subEl) subEl.textContent = formatVND(subtotal);
-
-    const gramEl = document.getElementById("modal-weight-gram-hint");
-    if (gramEl && prod.sellMode === "weight") {
-      gramEl.textContent = `= ${Math.round(state.modalWeight * 1000)}g`;
-    }
-  }
-
-  function openProductModal(productId) {
-    const prod = products.find(p => p.id === productId);
-    if (!prod) return;
-
-    state.modalProductId = prod.id;
-    state.modalQty = 1;
-
-    const titleEl = document.getElementById("modal-product-title");
-    const backdrop = titleEl?.closest(".modal-backdrop");
-    if (!backdrop) return;
-
-    const originTag = document.getElementById("modal-origin-tag");
-    if (originTag) originTag.textContent = `${prod.origin} • ${getCategoryLabel(prod.category)}`;
-
-    const artworkBox = document.getElementById("modal-product-artwork");
-    if (artworkBox) artworkBox.innerHTML = renderProductVisualHTML(prod, true);
-
-    titleEl.textContent = prod.name[state.lang] || prod.name.vi;
-    document.getElementById("modal-unit-price").textContent = `${formatVND(prod.price)} ${getProductUnitText(prod)}`;
-
-    const oldPriceEl = document.getElementById("modal-old-price");
-    if (oldPriceEl) {
-      if (prod.oldPrice) {
-        oldPriceEl.textContent = formatVND(prod.oldPrice);
-        oldPriceEl.classList.remove("hidden");
-      } else {
-        oldPriceEl.classList.add("hidden");
-      }
-    }
-
-    document.getElementById("modal-product-desc").textContent = prod.desc[state.lang] || prod.desc.vi || "";
-    const qtyEl = document.getElementById("modal-qty-display");
-    if (qtyEl) qtyEl.textContent = "1";
-    const noteEl = document.getElementById("modal-butcher-note");
-    if (noteEl) noteEl.value = "";
-
-    // Cấu hình chọn khối lượng (Thanh trượt + Nhập trực tiếp số kg cho hàng bán theo cân)
-    const weightGrid = backdrop.querySelector(".weight-options-grid");
-    const weightLabel = backdrop.querySelector('[data-i18n="modal_weight_label"]');
-
-    if (prod.sellMode === "tray" || prod.sellMode === "fixed") {
-      state.modalWeight = 1;
-      if (weightLabel) {
-        weightLabel.textContent = prod.sellMode === "tray"
-          ? (state.lang === "vi" ? "1. Quy cách đóng khay sẵn:" : "1. Pre-packed tray specification:")
-          : (state.lang === "vi" ? "1. Quy cách khối lượng cố định:" : "1. Fixed pack specification:");
-      }
-      if (weightGrid) {
-        weightGrid.innerHTML = `
-          <div class="weight-option-btn active" style="grid-column: 1 / -1; cursor: default;">
-            <div style="font-weight:700;font-size:13.5px;">${prod.packLabel || (prod.sellMode === "tray" ? "Khay tiêu chuẩn" : "Gói cố định")}</div>
-            <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price)} / ${state.lang === "vi" ? "đơn vị" : "unit"}</div>
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:center; background:var(--bg-soft); padding:8px 12px; border-radius:var(--radius-sm); font-size:13px;">
-            <span>${state.lang === "vi" ? "Tạm tính:" : "Subtotal:"}</span>
-            <strong id="modal-live-subtotal" style="color:var(--accent-wine);font-size:15px;">${formatVND(prod.price)}</strong>
-          </div>
+              <div>
+                <div class="product-price-row">
+                  <span class="price-current ${priceClass}">${formatVND(p.price)}</span>
+                  <span class="price-unit">${getUnitLabel(p)}</span>
+                  ${p.oldPrice ? `<span class="price-old">${formatVND(p.oldPrice)}</span>` : ""}
+                </div>
+                <div class="product-card-actions" style="margin-top:10px;">
+                  <button type="button" class="btn-card-add ${p.category === "seafood" ? "sea" : ""}" data-action="quick-add" data-id="${p.id}" ${isOut ? "disabled" : ""}>
+                    ${isOut ? t("out_of_stock") : t("quick_add")}
+                  </button>
+                  <button type="button" class="btn-card-custom" data-action="open-product-modal" data-id="${p.id}" ${isOut ? "disabled" : ""}>
+                    ${t("customize_btn")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
         `;
-      }
+      })
+      .join("");
+  }
+
+  /* --------------------------------------------------------------------
+     6. CART, CUSTOMIZATION MODAL & CHECKOUT
+     -------------------------------------------------------------------- */
+  function renderCartUI() {
+    const totalCount = state.cart.reduce((s, it) => s + it.qty, 0);
+    const subtotal = state.cart.reduce((s, it) => s + it.lineUnitPrice * it.qty, 0);
+
+    document.getElementById("header-cart-count").textContent = totalCount;
+    document.getElementById("sidebar-cart-count").textContent = totalCount;
+    document.getElementById("sidebar-cart-total").textContent = formatVND(subtotal);
+    document.getElementById("drawer-grand-total").textContent = formatVND(subtotal);
+
+    const sideList = document.getElementById("sidebar-cart-list");
+    const sideFooter = document.getElementById("sidebar-cart-footer");
+    if (state.cart.length === 0) {
+      sideList.innerHTML = `<p style="font-size:12.5px;color:var(--text-light);text-align:center;padding:12px 0;">${t("cart_empty_short")}</p>`;
+      sideFooter.classList.add("hidden");
     } else {
-      state.modalWeight = 0.5;
-      if (weightLabel) {
-        weightLabel.textContent = state.lang === "vi"
-          ? "1. Chọn hoặc nhập khối lượng (kg):"
-          : "1. Slide or enter weight (kg):";
-      }
-      if (weightGrid) {
-        weightGrid.innerHTML = `
-          <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:10px; background:var(--bg-soft); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-cream);">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <input type="range" id="modal-weight-slider" min="0.1" max="5" step="0.05" value="0.5" data-action="modal-weight-slide" style="flex:1; accent-color:var(--accent-wine); cursor:pointer;" />
-              <div style="display:flex; align-items:center; gap:4px; background:#fff; border:1px solid var(--border-cream); border-radius:8px; padding:4px 8px;">
-                <input type="number" id="modal-weight-input" min="0.1" max="50" step="0.05" value="0.5" data-action="modal-weight-input" style="width:62px; border:none; outline:none; font-weight:700; font-size:14px; text-align:right; color:var(--text-charcoal);" />
-                <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">kg</span>
+      sideList.innerHTML = state.cart
+        .map((it, idx) => {
+          const prod = state.products.find((p) => p.id === it.productId);
+          const title = prod ? prod.name[state.lang] || prod.name.vi : it.fallbackName;
+          return `
+            <div class="mini-cart-item">
+              <div>
+                <div style="font-weight:700;">${title}</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">${it.specLabel} × ${it.qty} • ${formatVND(it.lineUnitPrice * it.qty)}</div>
+              </div>
+              <button type="button" class="mini-cart-remove" data-action="remove-cart-item" data-index="${idx}" title="Remove">✕</button>
+            </div>
+          `;
+        })
+        .join("");
+      sideFooter.classList.remove("hidden");
+    }
+
+    const drawerList = document.getElementById("drawer-cart-items");
+    const checkoutForm = document.getElementById("checkout-form");
+    if (state.cart.length === 0) {
+      drawerList.innerHTML = `<p style="font-size:13.5px;color:var(--text-muted);text-align:center;padding:24px 0;">${t("cart_empty_drawer")}</p>`;
+      checkoutForm.classList.add("hidden");
+    } else {
+      drawerList.innerHTML = state.cart
+        .map((it, idx) => {
+          const prod = state.products.find((p) => p.id === it.productId);
+          const title = prod ? prod.name[state.lang] || prod.name.vi : it.fallbackName;
+          return `
+            <div class="drawer-cart-item">
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;gap:8px;">
+                  <strong style="font-size:13.5px;">${title}</strong>
+                  <button type="button" class="mini-cart-remove" data-action="remove-cart-item" data-index="${idx}">✕</button>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                  ${it.specLabel} • ${it.cut}${it.note ? ` (${it.note})` : ""}
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+                  <div class="qty-stepper" style="height:30px;">
+                    <button type="button" class="qty-step-btn" data-action="cart-qty-delta" data-index="${idx}" data-delta="-1">−</button>
+                    <span class="qty-step-val" style="font-size:13px;">${it.qty}</span>
+                    <button type="button" class="qty-step-btn" data-action="cart-qty-delta" data-index="${idx}" data-delta="1">+</button>
+                  </div>
+                  <strong style="color:var(--accent-wine);font-size:14px;">${formatVND(it.lineUnitPrice * it.qty)}</strong>
+                </div>
               </div>
             </div>
-
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" data-action="select-modal-weight" data-weight="0.3">300g</button>
-              <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" data-action="select-modal-weight" data-weight="0.5">500g</button>
-              <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" data-action="select-modal-weight" data-weight="1">1.0 kg</button>
-              <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" data-action="select-modal-weight" data-weight="1.5">1.5 kg</button>
-              <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" data-action="select-modal-weight" data-weight="2">2.0 kg</button>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--border-cream); padding-top:8px; font-size:13px;">
-              <span style="color:var(--text-muted);">${state.lang === "vi" ? "Quy đổi:" : "Converted:"} <strong id="modal-weight-gram-hint">= 500g</strong></span>
-              <span>${state.lang === "vi" ? "Tạm tính:" : "Subtotal:"} <strong id="modal-live-subtotal" style="color:var(--accent-wine);font-size:15px;">${formatVND(prod.price * 0.5)}</strong></span>
-            </div>
-          </div>
-        `;
-      }
+          `;
+        })
+        .join("");
+      checkoutForm.classList.remove("hidden");
     }
-
-    // Tùy chọn sơ chế: Luôn đặt "Không" lên đầu tiên
-    const cutSelect = document.getElementById("modal-cut-select");
-    if (cutSelect) {
-      const cuts = CUT_OPTIONS[state.lang] || CUT_OPTIONS.vi;
-      cutSelect.innerHTML = cuts.map((c, idx) => `<option value="${c}" ${idx === 0 ? "selected" : ""}>${c}</option>`).join("");
-    }
-
-    backdrop.classList.remove("hidden");
   }
 
-  // =========================================================================
-  // 6. GIỎ HÀNG & ĐẶT HÀNG (KHÔNG CHẶN KHÁCH KHI TỒN KHO = 0)
-  // =========================================================================
-  function addToCart(productId, weightFactor = 0.5, qty = 1, cutNote = "", butcherNote = "") {
-    const prod = products.find(p => p.id === productId);
-    if (!prod) return;
+  function addToCart(productId, weightFactor, cut, note, qty) {
+    const prod = state.products.find((p) => p.id === productId);
+    if (!prod || prod.stock <= 0) return;
 
-    const defaultNoneCut = (CUT_OPTIONS[state.lang] || CUT_OPTIONS.vi)[0];
-    const resolvedCut = cutNote || defaultNoneCut;
-    const actualFactor = prod.sellMode === "weight" ? Math.max(0.1, Number(weightFactor) || 0.5) : 1;
-    const unitPrice = Math.round(prod.price * actualFactor);
-    const specLabel = prod.sellMode === "weight"
-      ? formatWeightLabel(actualFactor, state.lang)
-      : (prod.packLabel || (prod.sellMode === "tray" ? "1 Khay" : "1 Gói cố định"));
+    const isWeight = prod.sellMode === "weight";
+    const factor = isWeight ? weightFactor : 1;
+    const stockDeduction = isWeight ? weightFactor : 1;
+    const lineUnitPrice = Math.round(prod.price * factor);
+    const specLabel = isWeight
+      ? weightFactor === 0.5
+        ? "Gói 500g"
+        : "Khay 1 KG"
+      : prod.packLabel || (prod.sellMode === "tray" ? "1 Khay" : "1 Gói");
 
-    const existing = cart.find(
-      item =>
-        item.productId === productId &&
-        item.specLabel === specLabel &&
-        item.cutNote === resolvedCut &&
-        (item.butcherNote || "") === (butcherNote || "")
+    const existing = state.cart.find(
+      (it) => it.productId === prod.id && it.specLabel === specLabel && it.cut === cut && it.note === note
     );
+
+    const currentUsedStock = state.cart
+      .filter((it) => it.productId === prod.id)
+      .reduce((sum, it) => sum + it.stockDeduction * it.qty, 0);
+
+    if (currentUsedStock + stockDeduction * qty > prod.stock) {
+      showToast(t("toast_stock_limit", { stock: `${prod.stock} ${getStockUnitLabel(prod)}` }));
+      return;
+    }
 
     if (existing) {
       existing.qty += qty;
     } else {
-      cart.push({
-        key: "c-" + Date.now() + Math.random().toString(36).slice(2, 6),
+      state.cart.push({
         productId: prod.id,
-        name: prod.name.vi,
-        sellMode: prod.sellMode || "weight",
-        weightFactor: actualFactor,
+        fallbackName: prod.name.vi,
         specLabel,
-        cutNote: resolvedCut,
-        butcherNote,
-        unitPrice,
+        stockDeduction,
+        lineUnitPrice,
+        cut,
+        note,
         qty
       });
     }
 
-    saveCart();
-    renderCart();
-    showToast(
-      state.lang === "vi"
-        ? `✓ Đã thêm "${prod.name.vi}" (${specLabel}) vào giỏ hàng!`
-        : `✓ Added "${prod.name.en || prod.name.vi}" (${specLabel}) to cart!`
-    );
+    saveCartLocal();
+    renderCartUI();
+    showToast(t("toast_added"));
   }
 
-  function renderCart() {
-    const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-    const totalAmount = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+  function openProductModal(productId) {
+    const prod = state.products.find((p) => p.id === productId);
+    if (!prod) return;
 
-    const headerBadge = document.getElementById("header-cart-count");
-    const sideBadge = document.getElementById("sidebar-cart-count");
-    if (headerBadge) headerBadge.textContent = totalItems;
-    if (sideBadge) sideBadge.textContent = totalItems;
+    state.activeProductModalId = prod.id;
+    state.modalQty = 1;
 
-    // Mini cart ở sidebar
-    const sideList = document.getElementById("sidebar-cart-list");
-    const sideFooter = document.getElementById("sidebar-cart-footer");
-    const sideTotal = document.getElementById("sidebar-cart-total");
+    const visualBox = document.getElementById("modal-visual-box");
+    visualBox.className = "product-modal-visual" + (prod.category === "seafood" ? " sea-theme" : "");
 
-    if (sideList) {
-      if (cart.length === 0) {
-        sideList.innerHTML = `<p style="font-size:12.5px;color:var(--text-light);text-align:center;padding:12px 0;">${
-          state.lang === "vi" ? "Giỏ hàng đang trống." : "Your cart is empty."
-        }</p>`;
-        sideFooter?.classList.add("hidden");
-      } else {
-        sideList.innerHTML = cart.map(item => `
-          <div class="mini-cart-item">
-            <div>
-              <div style="font-weight:700;">${item.name}</div>
-              <div style="font-size:11.5px;color:var(--text-muted);">${item.specLabel} × ${item.qty} = <strong>${formatVND(item.unitPrice * item.qty)}</strong></div>
-            </div>
-            <button type="button" class="mini-cart-remove" data-action="remove-cart-item" data-key="${item.key}">✕</button>
-          </div>
-        `).join("");
-        if (sideTotal) sideTotal.textContent = formatVND(totalAmount);
-        sideFooter?.classList.remove("hidden");
-      }
-    }
-
-    // Drawer giỏ hàng & thanh toán
-    const drawerItems = document.getElementById("drawer-cart-items");
-    const checkoutForm = document.getElementById("checkout-form");
-    const grandTotal = document.getElementById("drawer-grand-total");
-
-    if (drawerItems) {
-      if (cart.length === 0) {
-        drawerItems.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0;">${
-          state.lang === "vi" ? "Chưa có sản phẩm nào trong giỏ hàng." : "No items in your cart yet."
-        }</p>`;
-        checkoutForm?.classList.add("hidden");
-      } else {
-        drawerItems.innerHTML = cart.map(item => `
-          <div class="drawer-cart-item">
-            <div style="flex:1;">
-              <div style="font-weight:700;font-size:13.5px;">${item.name}</div>
-              <div style="font-size:12px;color:var(--text-muted);">${item.specLabel} • ${item.cutNote}</div>
-              ${item.butcherNote ? `<div style="font-size:11.5px;color:var(--accent-wine);">Ghi chú: ${item.butcherNote}</div>` : ""}
-              <div style="font-weight:700;color:var(--accent-wine);font-size:13px;margin-top:4px;">
-                ${formatVND(item.unitPrice)} × ${item.qty} = ${formatVND(item.unitPrice * item.qty)}
-              </div>
-            </div>
-            <button type="button" class="mini-cart-remove" data-action="remove-cart-item" data-key="${item.key}">✕</button>
-          </div>
-        `).join("");
-        checkoutForm?.classList.remove("hidden");
-        if (grandTotal) grandTotal.textContent = formatVND(totalAmount);
-      }
-    }
-  }
-
-  async function handleOrderSubmit(e) {
-    e.preventDefault();
-    if (cart.length === 0) return;
-
-    const orderCode = "EF-" + String(Date.now()).slice(-6);
-    const totalAmount = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
-
-    const newOrder = {
-      id: orderCode,
-      createdAt: new Date().toLocaleString("vi-VN"),
-      customerName: document.getElementById("chk-name").value.trim(),
-      customerPhone: document.getElementById("chk-phone").value.trim(),
-      deliveryMode: state.deliveryMode,
-      address: state.deliveryMode === "pickup"
-        ? `Nhận tại cửa hàng (${settings.storeAddress})`
-        : document.getElementById("chk-address").value.trim(),
-      note: document.getElementById("chk-note").value.trim(),
-      payment: document.getElementById("chk-payment").value,
-      status: "new",
-      items: JSON.parse(JSON.stringify(cart)),
-      total: totalAmount
-    };
-
-    // Tự động trừ tồn kho nội bộ để quản trị viên theo dõi
-    newOrder.items.forEach(item => {
-      const prod = products.find(p => p.id === item.productId);
-      if (prod) {
-        const deduct = prod.sellMode === "weight" ? item.weightFactor * item.qty : item.qty;
-        prod.stock = Math.max(0, Number((prod.stock - deduct).toFixed(2)));
-      }
-    });
-
-    orders.unshift(newOrder);
-    await persistAllStoreData();
-
-    cart = [];
-    saveCart();
-    renderCart();
-    renderProducts();
-    renderManagerAll();
-
-    const banner = document.getElementById("order-success-banner");
-    if (banner) {
-      document.getElementById("order-ok-code").textContent = `Mã đơn hàng: ${orderCode}`;
-      document.getElementById("order-ok-summary").textContent =
-        `Cảm ơn ${newOrder.customerName}! Tổng thanh toán ${formatVND(totalAmount)} (${newOrder.payment}). Bộ phận sơ chế Emily Food đang chuẩn bị đơn hàng cho bạn.`;
-      banner.classList.remove("hidden");
-    }
-    e.target.reset();
-  }
-
-  // =========================================================================
-  // 7. CỔNG QUẢN TRỊ NỘI BỘ (#/quan-ly): KHO HÀNG, ẢNH SP, ĐƠN HÀNG & SERVER
-  // =========================================================================
-  function switchToManagerPortal(show) {
-    const mgrHeader = document.querySelector(".manager-topbar");
-    const mgrShell = mgrHeader?.closest(".manager-portal-shell") || mgrHeader?.parentElement;
-    const storeParts = document.querySelectorAll(
-      ".top-utility-bar, .main-header, .hero-section, #shop-section, #quality-commitments, .main-footer"
-    );
-
-    if (show) {
-      storeParts.forEach(el => el.classList.add("hidden"));
-      if (mgrShell) mgrShell.classList.remove("hidden");
-      window.location.hash = "#/quan-ly";
-      renderManagerAll();
+    if (prod.image) {
+      visualBox.innerHTML = `<img src="${prod.image}" alt="${prod.name.vi}" class="product-visual-img" style="border-radius:10px;" />`;
     } else {
-      if (mgrShell) mgrShell.classList.add("hidden");
-      storeParts.forEach(el => el.classList.remove("hidden"));
-      if (window.location.hash === "#/quan-ly") {
-        history.replaceState(null, "", window.location.pathname);
+      visualBox.innerHTML = `
+        <div id="modal-emoji-art" style="font-size:74px;">${prod.emoji || "🍽️"}</div>
+        <span id="modal-stock-badge" class="stock-pill">${t("in_stock", { stock: `${prod.stock} ${getStockUnitLabel(prod)}` })}</span>
+      `;
+    }
+
+    document.getElementById("modal-origin-tag").textContent = `${getCatLabel(prod.category)} • ${prod.origin?.[state.lang] || prod.origin?.vi || ""}`;
+    document.getElementById("modal-product-title").textContent = prod.name[state.lang] || prod.name.vi;
+    document.getElementById("modal-unit-price").textContent = `${formatVND(prod.price)} ${getUnitLabel(prod)}`;
+    document.getElementById("modal-product-desc").textContent = prod.desc?.[state.lang] || prod.desc?.vi || "";
+
+    const weightGrid = document.getElementById("modal-weight-grid");
+    const weightLabel = document.querySelector('[data-i18n="modal_weight_label"]');
+
+    if (prod.sellMode !== "weight") {
+      state.modalWeight = 1;
+      weightLabel.textContent =
+        prod.sellMode === "tray" ? "1. Quy cách đóng khay sẵn:" : "1. Quy cách khối lượng cố định:";
+      weightGrid.innerHTML = `
+        <div class="weight-option-btn active" style="grid-column:1/-1;cursor:default;">
+          <div style="font-weight:700;font-size:13.5px;">${prod.packLabel || "Đóng gói tiêu chuẩn"}</div>
+          <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price)}</div>
+        </div>
+      `;
+    } else {
+      state.modalWeight = 0.5;
+      weightLabel.textContent = t("modal_weight_label");
+      weightGrid.innerHTML = `
+        <button type="button" id="weight-opt-500" class="weight-option-btn active" data-action="select-modal-weight" data-weight="0.5">
+          <div style="font-weight:700;font-size:13.5px;">Gói 500g (0.5 KG)</div>
+          <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price * 0.5)}</div>
+        </button>
+        <button type="button" id="weight-opt-1000" class="weight-option-btn" data-action="select-modal-weight" data-weight="1">
+          <div style="font-weight:700;font-size:13.5px;">Khay 1 KG (1.0 KG)</div>
+          <div style="font-size:12px;color:var(--accent-wine);font-weight:600;">${formatVND(prod.price)}</div>
+        </button>
+      `;
+    }
+
+    const cutSelect = document.getElementById("modal-cut-select");
+    const cuts = (prod.cuts && prod.cuts[state.lang]) || ["Tiêu chuẩn"];
+    cutSelect.innerHTML = cuts.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+    document.getElementById("modal-butcher-note").value = "";
+    document.getElementById("modal-qty-display").textContent = "1";
+    document.getElementById("product-modal-backdrop").classList.remove("hidden");
+  }
+
+  /* --------------------------------------------------------------------
+     7. MANAGER PORTAL (#/quan-ly) & PRODUCT CRUD
+     -------------------------------------------------------------------- */
+  function checkRoute() {
+    const isMgrRoute = window.location.hash.startsWith("#/quan-ly");
+    const storefrontEl = document.getElementById("storefront-view");
+    const managerEl = document.getElementById("manager-view");
+
+    if (isMgrRoute) {
+      if (!state.isManagerAuthed) {
+        document.getElementById("manager-auth-backdrop").classList.remove("hidden");
+        document.getElementById("mgr-auth-error").classList.add("hidden");
+        document.getElementById("mgr-login-password").value = "";
+      } else {
+        storefrontEl.classList.add("hidden");
+        managerEl.classList.remove("hidden");
+        renderManagerPortal();
       }
+    } else {
+      managerEl.classList.add("hidden");
+      storefrontEl.classList.remove("hidden");
     }
   }
 
@@ -916,135 +1060,126 @@
     const priceLabel = document.getElementById("new-prod-price-label");
     const stockLabel = document.getElementById("new-prod-stock-label");
     const stockInput = document.getElementById("new-prod-stock");
-    if (!packWrap) return;
 
     if (mode === "weight") {
       packWrap.classList.add("hidden");
-      if (packInput) packInput.required = false;
-      if (priceLabel) priceLabel.textContent = "Giá bán / KG (₫) *";
-      if (stockLabel) stockLabel.textContent = "Tồn kho ban đầu (KG) *";
-      if (stockInput) stockInput.step = "0.5";
+      packInput.removeAttribute("required");
+      priceLabel.textContent = "Giá bán / KG (₫) *";
+      stockLabel.textContent = "Tồn kho (KG) *";
+      stockInput.step = "0.5";
     } else if (mode === "tray") {
       packWrap.classList.remove("hidden");
-      if (packInput) {
-        packInput.required = true;
-        packInput.placeholder = "VD: Khay 300g, Khay 500g...";
-      }
-      if (packTitle) packTitle.textContent = "Quy cách mỗi Khay *";
-      if (priceLabel) priceLabel.textContent = "Giá bán / 1 Khay (₫) *";
-      if (stockLabel) stockLabel.textContent = "Số lượng Khay tồn kho *";
-      if (stockInput) stockInput.step = "1";
+      packInput.setAttribute("required", "required");
+      packTitle.textContent = "Quy cách mỗi Khay *";
+      packInput.placeholder = "VD: Khay 300g, Set 450g...";
+      priceLabel.textContent = "Giá bán / 1 Khay (₫) *";
+      stockLabel.textContent = "Số Khay tồn kho *";
+      stockInput.step = "1";
     } else {
       packWrap.classList.remove("hidden");
-      if (packInput) {
-        packInput.required = true;
-        packInput.placeholder = "VD: Gói 250g, Nguyên con 1.2kg...";
-      }
-      if (packTitle) packTitle.textContent = "Khối lượng / Quy cách cố định *";
-      if (priceLabel) priceLabel.textContent = "Giá bán / 1 Đơn vị cố định (₫) *";
-      if (stockLabel) stockLabel.textContent = "Số lượng Gói/Con tồn kho *";
-      if (stockInput) stockInput.step = "1";
+      packInput.setAttribute("required", "required");
+      packTitle.textContent = "Khối lượng / Quy cách cố định *";
+      packInput.placeholder = "VD: Hộp 500g, Miếng 250g...";
+      priceLabel.textContent = "Giá bán / 1 Đơn vị cố định (₫) *";
+      stockLabel.textContent = "Số Gói/Hộp tồn kho *";
+      stockInput.step = "1";
     }
   }
 
-  async function handleCreateNewProduct(e) {
-    e.preventDefault();
-    const sellMode = document.getElementById("new-prod-sell-mode")?.value || "weight";
-    const packLabel = document.getElementById("new-prod-pack-label")?.value.trim() || "";
-    const imageInputUrl = document.getElementById("new-prod-image-url")?.value.trim() || "";
-    const finalImage = state.newProdImageData || imageInputUrl;
+  function openProductFormModal(editProd = null) {
+  const form = document.getElementById("add-product-form");
+  const backdrop = document.getElementById("add-product-backdrop") || form?.closest(".modal-backdrop");
+  if (!form || !backdrop) return;
 
-    const newProd = {
-      id: "ef-" + Date.now(),
-      name: {
-        vi: document.getElementById("new-prod-name-vi").value.trim(),
-        en: document.getElementById("new-prod-name-en").value.trim()
-      },
-      category: document.getElementById("new-prod-cat").value,
-      origin: document.getElementById("new-prod-origin").value.trim(),
-      sellMode,
-      packLabel: sellMode === "weight" ? "" : packLabel,
-      price: Number(document.getElementById("new-prod-price").value),
-      oldPrice: null,
-      stock: Number(document.getElementById("new-prod-stock").value),
-      image: finalImage,
-      desc: {
-        vi: document.getElementById("new-prod-desc").value.trim(),
-        en: document.getElementById("new-prod-desc").value.trim()
-      }
-    };
+  // Đảm bảo luôn có input ẩn #edit-prod-id bên trong form
+  let editIdInput = document.getElementById("edit-prod-id");
+  if (!editIdInput) {
+    editIdInput = document.createElement("input");
+    editIdInput.type = "hidden";
+    editIdInput.id = "edit-prod-id";
+    form.prepend(editIdInput);
+  }
 
-    products.unshift(newProd);
-    await persistAllStoreData();
+  form.reset();
+  state.uploadedImageBase64 = "";
 
-    renderCategories();
-    renderProducts();
-    renderManagerAll();
+  const titleEl = document.getElementById("product-form-modal-title") || backdrop.querySelector("h3");
+  const descViEl = document.getElementById("new-prod-desc-vi") || document.getElementById("new-prod-desc");
+  const descEnEl = document.getElementById("new-prod-desc-en") || document.getElementById("new-prod-desc");
+  const prevWrap = document.getElementById("new-prod-image-preview-wrap");
+  const prevImg = document.getElementById("new-prod-image-preview");
 
-    e.target.reset();
-    state.newProdImageData = "";
-    document.getElementById("new-prod-image-preview-wrap")?.classList.add("hidden");
+  if (editProd) {
+    if (titleEl) titleEl.textContent = "✏️ Chỉnh Sửa Sản Phẩm";
+    editIdInput.value = String(editProd.id);
+
+    document.getElementById("new-prod-name-vi").value = editProd.name?.vi || "";
+    document.getElementById("new-prod-name-en").value = editProd.name?.en || "";
+    document.getElementById("new-prod-cat").value = editProd.category || "beef";
+    document.getElementById("new-prod-origin").value =
+      typeof editProd.origin === "object" ? (editProd.origin.vi || "") : (editProd.origin || "");
+
+    const mode = editProd.sellMode || "weight";
+    const sellModeEl = document.getElementById("new-prod-sell-mode");
+    if (sellModeEl) {
+      sellModeEl.value = mode;
+      handleSellModeChange(mode);
+    }
+    const packEl = document.getElementById("new-prod-pack-label");
+    if (packEl) packEl.value = editProd.packLabel || "";
+
+    document.getElementById("new-prod-price").value = editProd.price ?? 0;
+    document.getElementById("new-prod-stock").value = editProd.stock ?? 0;
+
+    if (descViEl) {
+      descViEl.value = typeof editProd.desc === "object" ? (editProd.desc.vi || "") : (editProd.desc || "");
+    }
+    if (descEnEl && descEnEl !== descViEl) {
+      descEnEl.value = typeof editProd.desc === "object" ? (editProd.desc.en || "") : (editProd.desc || "");
+    }
+
+    const urlInput = document.getElementById("new-prod-image-url");
+    if (urlInput) urlInput.value = editProd.image || "";
+    if (editProd.image && prevWrap && prevImg) {
+      prevImg.src = editProd.image;
+      prevWrap.classList.remove("hidden");
+    } else {
+      prevWrap?.classList.add("hidden");
+    }
+  } else {
+    if (titleEl) titleEl.textContent = "+ Thêm Sản Phẩm Mới";
+    editIdInput.value = "";
     handleSellModeChange("weight");
-    e.target.closest(".modal-backdrop")?.classList.add("hidden");
-    showToast(`✓ Đã đăng bán "${newProd.name.vi}" và tự động lưu!`);
+    prevWrap?.classList.add("hidden");
   }
 
-  async function handleDeleteProduct(productId) {
-    const idx = products.findIndex(p => p.id === productId);
-    if (idx === -1) return;
+  backdrop.classList.remove("hidden");
+}
 
-    const target = products[idx];
-    if (!confirm(`Bạn có chắc muốn xóa sản phẩm "${target.name.vi}" khỏi cửa hàng không?`)) {
-      return;
-    }
-
-    products.splice(idx, 1);
-    await persistAllStoreData();
-
-    cart = cart.filter(item => item.productId !== productId);
-    saveCart();
-
-    renderCategories();
-    renderProducts();
-    renderCart();
-    renderManagerAll();
-    showToast(`🗑️ Đã xóa "${target.name.vi}" và cập nhật hệ thống.`);
-  }
-
-  function renderManagerAll() {
-    renderManagerKPIs();
-    renderManagerInventory();
-    renderManagerOrders();
-  }
-
-  function renderManagerKPIs() {
-    const kpiBox = document.getElementById("mgr-kpi-cards");
-    const lowCount = products.filter(p => p.stock <= 3).length;
-    const newOrdersCount = orders.filter(o => o.status === "new").length;
-    const revenue = orders
-      .filter(o => o.status !== "cancelled")
-      .reduce((sum, o) => sum + o.total, 0);
+  function renderManagerPortal() {
+    updateStorageBadge();
+    const lowStockCount = state.products.filter((p) => p.stock <= 3).length;
+    const newOrdersCount = state.orders.filter((o) => o.status === "new").length;
+    const revenue = state.orders
+      .filter((o) => o.status !== "cancelled")
+      .reduce((s, o) => s + o.total, 0);
 
     const lowBadge = document.getElementById("mgr-lowstock-badge");
-    if (lowBadge) {
-      lowBadge.textContent = lowCount;
-      lowBadge.classList.toggle("hidden", lowCount === 0);
-    }
-    const orderBadge = document.getElementById("mgr-neworders-badge");
-    if (orderBadge) orderBadge.textContent = newOrdersCount;
+    lowBadge.textContent = lowStockCount;
+    lowBadge.classList.toggle("hidden", lowStockCount === 0);
+    document.getElementById("mgr-neworders-badge").textContent = newOrdersCount;
 
-    if (!kpiBox) return;
-    kpiBox.innerHTML = `
+    document.getElementById("mgr-kpi-cards").innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">Tổng mặt hàng đang bán</div>
-        <div class="kpi-value">${products.length} SP</div>
+        <div class="kpi-label">Tổng sản phẩm</div>
+        <div class="kpi-value">${state.products.length} Sản Phẩm</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Cảnh báo sắp hết hàng (≤ 3)</div>
-        <div class="kpi-value wine">${lowCount} SP</div>
+        <div class="kpi-label">Cảnh báo sắp hết (≤ 3)</div>
+        <div class="kpi-value wine">${lowStockCount} Sản Phẩm</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Đơn hàng mới chờ xử lý</div>
+        <div class="kpi-label">Đơn hàng mới</div>
         <div class="kpi-value sea">${newOrdersCount} đơn</div>
       </div>
       <div class="kpi-card">
@@ -1052,62 +1187,57 @@
         <div class="kpi-value">${formatVND(revenue)}</div>
       </div>
     `;
-  }
 
-  function renderManagerInventory() {
-    const tbody = document.getElementById("mgr-inventory-tbody");
-    if (!tbody) return;
-
-    const kw = (document.getElementById("mgr-inv-search")?.value || "").trim().toLowerCase();
-    const list = products.filter(p =>
-      (p.name.vi || "").toLowerCase().includes(kw) ||
-      (p.name.en || "").toLowerCase().includes(kw) ||
-      (p.origin || "").toLowerCase().includes(kw)
+    const kw = state.mgrInvSearch.toLowerCase();
+    const filteredProds = state.products.filter(
+      (p) =>
+        p.name.vi.toLowerCase().includes(kw) ||
+        p.name.en.toLowerCase().includes(kw) ||
+        (p.origin?.vi || "").toLowerCase().includes(kw)
     );
 
-    tbody.innerHTML = list.map(prod => {
-      const unitText = getProductUnitText(prod, "vi");
-      const stockUnit = getStockUnitLabel(prod);
-      const isLow = prod.stock <= 3;
-
-      return `
-        <tr>
-          <td>
-            <div style="display:flex;align-items:center;gap:10px;">
-              ${prod.image ? `<img src="${prod.image}" alt="" class="mgr-thumb-img" />` : ""}
-              <div>
-                <div style="font-weight:700;color:var(--text-charcoal);">${prod.name.vi}</div>
-                <div style="font-size:11.5px;color:var(--text-muted);">${prod.name.en}</div>
+    document.getElementById("mgr-inventory-tbody").innerHTML = filteredProds
+      .map((p) => {
+        const sellText =
+          p.sellMode === "tray"
+            ? `Khay (${p.packLabel || "Chuẩn"})`
+            : p.sellMode === "fixed"
+            ? `Cố định (${p.packLabel || "Gói"})`
+            : "Theo cân (500g/1kg)";
+        const stockClass = p.stock <= 0 ? "out" : p.stock <= 3 ? "low" : "";
+        return `
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${
+                  p.image
+                    ? `<img src="${p.image}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--border-cream);" />`
+                    : `<span style="font-size:24px;">${p.emoji || "🍽️"}</span>`
+                }
+                <div>
+                  <div style="font-weight:700;">${p.name.vi}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">${p.name.en}</div>
+                </div>
               </div>
-            </div>
-          </td>
-          <td>
-            <div style="font-weight:700;font-size:11.5px;color:var(--accent-wine);text-transform:uppercase;">${getCategoryLabel(prod.category)}</div>
-            <div style="font-size:12px;color:var(--text-muted);">${prod.origin}</div>
-          </td>
-          <td style="font-weight:700;">
-            ${formatVND(prod.price)} <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">${unitText}</span>
-          </td>
-          <td>
-            <span class="stock-pill ${prod.stock <= 0 ? "out" : (isLow ? "low" : "")}">
-              ${prod.stock} ${stockUnit}
-            </span>
-          </td>
-          <td>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-dispatch" data-action="open-restock-modal" data-id="${prod.id}">+ Nhập kho</button>
-              <button type="button" class="btn-dispatch danger" data-action="delete-product" data-id="${prod.id}">🗑️ Xóa</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  function renderManagerOrders() {
-    const pillsBox = document.getElementById("mgr-order-status-pills");
-    const listBox = document.getElementById("mgr-orders-list");
-    if (!listBox) return;
+            </td>
+            <td>
+              <div style="font-weight:700;font-size:11.5px;color:var(--accent-wine);text-transform:uppercase;">${getCatLabel(p.category)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${p.origin?.vi || ""}</div>
+            </td>
+            <td style="font-size:12.5px;">${sellText}</td>
+            <td style="font-weight:700;">${formatVND(p.price)} <span style="font-size:11px;font-weight:500;color:var(--text-muted);">${getUnitLabel(p)}</span></td>
+            <td><span class="stock-pill ${stockClass}">${p.stock} ${getStockUnitLabel(p)}</span></td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-dispatch" data-action="open-restock-modal" data-id="${p.id}">+ Nhập kho</button>
+                <button type="button" class="btn-dispatch" data-action="open-edit-product-modal" data-id="${p.id}">✏️ Sửa</button>
+                <button type="button" class="btn-dispatch danger" data-action="delete-product" data-id="${p.id}">🗑️ Xóa</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
 
     const statuses = [
       { id: "all", label: "Tất cả" },
@@ -1118,55 +1248,106 @@
       { id: "cancelled", label: "Đã hủy" }
     ];
 
-    if (pillsBox) {
-      pillsBox.innerHTML = statuses.map(st => `
+    document.getElementById("mgr-order-status-pills").innerHTML = statuses
+      .map(
+        (st) => `
         <button type="button" class="status-pill-btn ${state.mgrOrderFilter === st.id ? "active" : ""}" data-action="filter-mgr-orders" data-status="${st.id}">
           ${st.label}
         </button>
-      `).join("");
-    }
+      `
+      )
+      .join("");
 
-    const filtered = state.mgrOrderFilter === "all"
-      ? orders
-      : orders.filter(o => o.status === state.mgrOrderFilter);
+    const visibleOrders =
+      state.mgrOrderFilter === "all"
+        ? state.orders
+        : state.orders.filter((o) => o.status === state.mgrOrderFilter);
 
-    if (filtered.length === 0) {
-      listBox.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0;">Chưa có đơn hàng nào ở trạng thái này.</p>`;
-      return;
-    }
+    const ordersListEl = document.getElementById("mgr-orders-list");
+    if (visibleOrders.length === 0) {
+      ordersListEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0;">Chưa có đơn hàng nào ở mục này.</p>`;
+    } else {
+      ordersListEl.innerHTML = visibleOrders
+        .map((ord) => {
+          const statusNames = {
+            new: "Mới",
+            preparing: "Đang sơ chế",
+            delivering: "Đang giao",
+            completed: "Hoàn thành",
+            cancelled: "Đã hủy"
+          };
+          return `
+            <div class="order-card-mgr">
+              <div class="order-card-header">
+                <div>
+                  <strong style="font-family:monospace;font-size:15px;">#${ord.code}</strong>
+                  <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">${ord.createdAt}</span>
+                  <div style="font-size:13px;margin-top:4px;">
+                    <strong>${ord.customerName}</strong> — <a href="tel:${ord.phone}" style="color:var(--accent-sea);">${ord.phone}</a>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--text-muted);">
+                    ${ord.deliveryMode === "pickup" ? "🏪 Nhận tại cửa hàng" : `🚚 Giao đến: ${ord.address}`}
+                  </div>
+                </div>
+                <span class="order-status-badge ${ord.status}">${statusNames[ord.status] || ord.status}</span>
+              </div>
 
-    listBox.innerHTML = filtered.map(ord => `
-      <div class="order-card-mgr">
-        <div class="order-card-header">
-          <div>
-            <strong style="font-family:monospace;font-size:15px;">#${ord.id}</strong>
-            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">${ord.createdAt}</span>
-            <div style="font-size:13px;margin-top:4px;">
-              <strong>${ord.customerName}</strong> • ${ord.customerPhone} • ${ord.address}
+              <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;">
+                ${ord.items
+                  .map(
+                    (it) =>
+                      `<div>• <strong>${it.name}</strong> (${it.specLabel} — ${it.cut}${it.note ? `, ${it.note}` : ""}) × ${it.qty} = <strong>${formatVND(it.lineTotal)}</strong></div>`
+                  )
+                  .join("")}
+                ${ord.orderNote ? `<div style="font-size:12px;color:var(--accent-wine);">Ghi chú khách: ${ord.orderNote}</div>` : ""}
+              </div>
+
+              <div class="order-dispatch-bar">
+                <div style="font-weight:800;color:var(--accent-wine);">Tổng: ${formatVND(ord.total)} (${ord.payment})</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-dispatch" data-action="open-slip-modal" data-order-id="${ord.code}">🖨️ Phiếu sơ chế</button>
+                  <button type="button" class="btn-dispatch zalo" data-action="dispatch-zalo" data-order-id="${ord.code}">💬 Gửi Zalo QL</button>
+                  <button type="button" class="btn-dispatch" data-action="dispatch-email" data-order-id="${ord.code}">✉️ Gửi Email</button>
+                  ${ord.status === "new" ? `<button type="button" class="btn-dispatch" data-action="update-order-status" data-order-id="${ord.code}" data-status="preparing">→ Nhận sơ chế</button>` : ""}
+                  ${ord.status === "preparing" ? `<button type="button" class="btn-dispatch" data-action="update-order-status" data-order-id="${ord.code}" data-status="delivering">→ Giao hàng</button>` : ""}
+                  ${ord.status === "delivering" ? `<button type="button" class="btn-dispatch" data-action="update-order-status" data-order-id="${ord.code}" data-status="completed">✓ Hoàn tất</button>` : ""}
+                  ${ord.status !== "cancelled" && ord.status !== "completed" ? `<button type="button" class="btn-dispatch danger" data-action="update-order-status" data-order-id="${ord.code}" data-status="cancelled">Hủy đơn</button>` : ""}
+                </div>
+              </div>
             </div>
-          </div>
-          <span class="order-status-badge ${ord.status}">${ord.status.toUpperCase()}</span>
-        </div>
-
-        <div style="font-size:13px;display:flex;flex-direction:column;gap:4px;">
-          ${ord.items.map(i => `<div>• ${i.name} (${i.specLabel} — ${i.cutNote}) × ${i.qty} = <strong>${formatVND(i.unitPrice * i.qty)}</strong></div>`).join("")}
-        </div>
-
-        <div class="order-dispatch-bar">
-          <div style="font-weight:800;color:var(--accent-wine);">Tổng: ${formatVND(ord.total)} (${ord.payment})</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn-dispatch" data-action="print-butcher-slip" data-id="${ord.id}">🖨️ Phiếu pha lóc</button>
-            <button type="button" class="btn-dispatch" data-action="cycle-order-status" data-id="${ord.id}">↻ Chuyển trạng thái</button>
-          </div>
-        </div>
-      </div>
-    `).join("");
+          `;
+        })
+        .join("");
+    }
   }
 
-  // =========================================================================
-  // 8. BỘ LẮNG NGHE SỰ KIỆN TẬP TRUNG (CLICK, INPUT, CHANGE, SUBMIT)
-  // =========================================================================
-  document.addEventListener("click", async function (e) {
+  function toggleStorageFields(mode) {
+    document.getElementById("cfg-firebase-wrap")?.classList.toggle("hidden", mode !== "firebase");
+    document.getElementById("cfg-server-api-wrap")?.classList.toggle("hidden", mode !== "server_api");
+  }
+
+  function buildOrderSlipText(ord) {
+    const lines = [
+      `=== PHIẾU SƠ CHẾ & ĐÓNG GÓI - ${state.settings.storeName.toUpperCase()} ===`,
+      `Mã đơn: #${ord.code} | Thời gian: ${ord.createdAt}`,
+      `Khách hàng: ${ord.customerName} - SĐT: ${ord.phone}`,
+      `Hình thức: ${ord.deliveryMode === "pickup" ? "Nhận tại cửa hàng" : "Giao hỏa tốc: " + ord.address}`,
+      `Thanh toán: ${ord.payment} | Tổng thu: ${formatVND(ord.total)}`,
+      `--------------------------------------------------`,
+      ...ord.items.map(
+        (it, i) =>
+          `${i + 1}. ${it.name} (${it.specLabel}) x ${it.qty}\n   -> Sơ chế: ${it.cut}${it.note ? " | Ghi chú: " + it.note : ""}`
+      ),
+      `--------------------------------------------------`,
+      `Ghi chú đơn: ${ord.orderNote || "Không có"}`
+    ];
+    return lines.join("\n");
+  }
+
+  /* --------------------------------------------------------------------
+     8. CENTRALIZED EVENT LISTENERS
+     -------------------------------------------------------------------- */
+  document.addEventListener("click", async (e) => {
     const target = e.target.closest("[data-action]");
     if (!target) {
       if (e.target.classList.contains("modal-backdrop") || e.target.classList.contains("drawer-backdrop")) {
@@ -1175,311 +1356,660 @@
       return;
     }
 
-    const action = target.dataset.action;
+    const action = target.getAttribute("data-action");
 
     if (action === "set-lang") {
-      applyLanguage(target.dataset.lang);
-    } else if (action === "toggle-mobile-nav") {
-      document.getElementById("mobile-nav-drawer")?.classList.toggle("hidden");
-    } else if (action === "toggle-mobile-sidebar") {
-      document.getElementById("shop-sidebar")?.classList.toggle("mobile-collapsed");
-    } else if (action === "select-category") {
-      state.category = target.dataset.category || "all";
-      renderCategories();
-      renderProducts();
-      if (target.dataset.scroll === "shop") {
-        document.getElementById("shop-section")?.scrollIntoView({ behavior: "smooth" });
+      state.lang = target.getAttribute("data-lang");
+      localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+      applyLanguage();
+      renderCategoriesSidebar();
+      renderProductsGrid();
+      renderCartUI();
+      return;
+    }
+
+    if (action === "toggle-mobile-nav") {
+      document.getElementById("mobile-nav-drawer").classList.toggle("hidden");
+      return;
+    }
+
+    if (action === "toggle-mobile-sidebar") {
+      document.getElementById("shop-sidebar").classList.toggle("mobile-collapsed");
+      return;
+    }
+
+    if (action === "select-category") {
+      state.selectedCategory = target.getAttribute("data-category");
+      document.getElementById("mobile-nav-drawer").classList.add("hidden");
+      renderCategoriesSidebar();
+      renderProductsGrid();
+      if (target.getAttribute("data-scroll") === "shop") {
+        document.getElementById("shop-section").scrollIntoView({ behavior: "smooth" });
       }
-    } else if (action === "apply-price") {
-      const slider = document.getElementById("price-slider-input");
-      if (slider) state.maxPrice = Number(slider.value);
-      renderProducts();
-    } else if (action === "reset-filters") {
-      state.category = "all";
-      state.search = "";
+      return;
+    }
+
+    if (action === "apply-price") {
+      state.maxPrice = state.pendingPrice;
+      renderProductsGrid();
+      return;
+    }
+
+    if (action === "reset-filters") {
+      state.selectedCategory = "all";
       state.maxPrice = 5000000;
-      state.sort = "default";
-      const searchInput = document.getElementById("header-search-input");
-      if (searchInput) searchInput.value = "";
-      const slider = document.getElementById("price-slider-input");
-      if (slider) slider.value = "5000000";
-      const priceVal = document.getElementById("price-slider-value");
-      if (priceVal) priceVal.textContent = formatVND(5000000);
-      renderCategories();
-      renderProducts();
-    } else if (action === "open-product-modal") {
-      openProductModal(target.dataset.id);
-    } else if (action === "close-product-modal") {
-      target.closest(".modal-backdrop")?.classList.add("hidden");
-    } else if (action === "select-modal-weight") {
-      state.modalWeight = Math.max(0.1, Number(target.dataset.weight) || 0.5);
-      const slider = document.getElementById("modal-weight-slider");
-      const numInput = document.getElementById("modal-weight-input");
-      if (slider) slider.value = String(Math.min(5, state.modalWeight));
-      if (numInput) numInput.value = String(state.modalWeight);
-      updateModalLiveSubtotal();
-    } else if (action === "modal-qty-delta") {
-      state.modalQty = Math.max(1, state.modalQty + Number(target.dataset.delta));
-      const qtyEl = document.getElementById("modal-qty-display");
-      if (qtyEl) qtyEl.textContent = String(state.modalQty);
-      updateModalLiveSubtotal();
-    } else if (action === "confirm-modal-add") {
-      const cut = document.getElementById("modal-cut-select")?.value || "";
-      const note = document.getElementById("modal-butcher-note")?.value || "";
-      addToCart(state.modalProductId, state.modalWeight, state.modalQty, cut, note);
-      target.closest(".modal-backdrop")?.classList.add("hidden");
-    } else if (action === "quick-add") {
-      addToCart(target.dataset.id, 0.5, 1);
-    } else if (action === "remove-cart-item") {
-      cart = cart.filter(i => i.key !== target.dataset.key);
-      saveCart();
-      renderCart();
-    } else if (action === "open-cart") {
-      document.querySelector(".drawer-backdrop")?.classList.remove("hidden");
-    } else if (action === "close-cart") {
-      document.querySelector(".drawer-backdrop")?.classList.add("hidden");
-    } else if (action === "set-delivery-mode") {
-      state.deliveryMode = target.dataset.mode;
-      document.getElementById("deliv-btn-express")?.classList.toggle("active", state.deliveryMode === "express");
-      document.getElementById("deliv-btn-pickup")?.classList.toggle("active", state.deliveryMode === "pickup");
-      document.getElementById("single-store-pickup-info")?.classList.toggle("hidden", state.deliveryMode !== "pickup");
+      state.pendingPrice = 5000000;
+      state.searchQuery = "";
+      state.sortBy = "default";
+      document.getElementById("price-slider-input").value = 5000000;
+      document.getElementById("price-slider-value").textContent = formatVND(5000000);
+      document.getElementById("desktop-search-input").value = "";
+      document.getElementById("mobile-search-input").value = "";
+      document.getElementById("sort-select").value = "default";
+      document.getElementById("mobile-nav-drawer").classList.add("hidden");
+      renderCategoriesSidebar();
+      renderProductsGrid();
+      return;
+    }
+
+    if (action === "quick-add") {
+      const prodId = target.getAttribute("data-id");
+      const prod = state.products.find((p) => p.id === prodId);
+      if (prod) {
+        const defaultCut = (prod.cuts && prod.cuts[state.lang] && prod.cuts[state.lang][0]) || "Không";
+        addToCart(prod.id, 0.5, defaultCut, "", 1);
+      }
+      return;
+    }
+
+    if (action === "open-product-modal") {
+      openProductModal(target.getAttribute("data-id"));
+      return;
+    }
+
+    if (action === "close-product-modal") {
+      document.getElementById("product-modal-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "select-modal-weight") {
+      state.modalWeight = parseFloat(target.getAttribute("data-weight"));
+      document.getElementById("weight-opt-500")?.classList.toggle("active", state.modalWeight === 0.5);
+      document.getElementById("weight-opt-1000")?.classList.toggle("active", state.modalWeight === 1);
+      return;
+    }
+
+    if (action === "modal-qty-delta") {
+      const delta = parseInt(target.getAttribute("data-delta"), 10);
+      state.modalQty = Math.max(1, state.modalQty + delta);
+      document.getElementById("modal-qty-display").textContent = state.modalQty;
+      return;
+    }
+
+    if (action === "confirm-modal-add") {
+      const cut = document.getElementById("modal-cut-select").value;
+      const note = document.getElementById("modal-butcher-note").value.trim();
+      addToCart(state.activeProductModalId, state.modalWeight, cut, note, state.modalQty);
+      document.getElementById("product-modal-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "open-cart") {
+      document.getElementById("cart-drawer-backdrop").classList.remove("hidden");
+      renderCartUI();
+      return;
+    }
+
+    if (action === "close-cart") {
+      document.getElementById("cart-drawer-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "remove-cart-item") {
+      const idx = parseInt(target.getAttribute("data-index"), 10);
+      state.cart.splice(idx, 1);
+      saveCartLocal();
+      renderCartUI();
+      return;
+    }
+
+    if (action === "cart-qty-delta") {
+      const idx = parseInt(target.getAttribute("data-index"), 10);
+      const delta = parseInt(target.getAttribute("data-delta"), 10);
+      const item = state.cart[idx];
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        const prod = state.products.find((p) => p.id === item.productId);
+        if (prod && item.stockDeduction * nextQty > prod.stock) {
+          showToast(t("toast_stock_limit", { stock: `${prod.stock} ${getStockUnitLabel(prod)}` }));
+          return;
+        }
+        item.qty = nextQty;
+      }
+      saveCartLocal();
+      renderCartUI();
+      return;
+    }
+
+    if (action === "set-delivery-mode") {
+      state.deliveryMode = target.getAttribute("data-mode");
+      document.getElementById("deliv-btn-express").classList.toggle("active", state.deliveryMode === "express");
+      document.getElementById("deliv-btn-pickup").classList.toggle("active", state.deliveryMode === "pickup");
+      const pickupBox = document.getElementById("single-store-pickup-info");
       const addrWrap = document.getElementById("chk-address-wrap");
       const addrInput = document.getElementById("chk-address");
-      if (addrWrap) addrWrap.classList.toggle("hidden", state.deliveryMode === "pickup");
-      if (addrInput) addrInput.required = state.deliveryMode !== "pickup";
-    } else if (action === "dismiss-order-success") {
-      document.getElementById("order-success-banner")?.classList.add("hidden");
-      document.querySelector(".drawer-backdrop")?.classList.add("hidden");
-    } else if (action === "open-manager-route") {
-      if (state.isManagerLoggedIn) {
-        switchToManagerPortal(true);
+      if (state.deliveryMode === "pickup") {
+        pickupBox.classList.remove("hidden");
+        addrWrap.classList.add("hidden");
+        addrInput.removeAttribute("required");
       } else {
-        document.getElementById("manager-auth-form")?.closest(".modal-backdrop")?.classList.remove("hidden");
+        pickupBox.classList.add("hidden");
+        addrWrap.classList.remove("hidden");
+        addrInput.setAttribute("required", "required");
       }
-    } else if (action === "cancel-manager-auth") {
-      target.closest(".modal-backdrop")?.classList.add("hidden");
-    } else if (action === "go-storefront") {
-      switchToManagerPortal(false);
-    } else if (action === "manager-logout") {
-      state.isManagerLoggedIn = false;
-      sessionStorage.removeItem("ef_mgr_auth");
-      switchToManagerPortal(false);
-    } else if (action === "switch-mgr-tab") {
-      state.mgrTab = target.dataset.tab;
-      document.querySelectorAll(".mgr-tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === state.mgrTab);
+      return;
+    }
+
+    if (action === "dismiss-order-success") {
+      document.getElementById("order-success-banner").classList.add("hidden");
+      document.getElementById("cart-drawer-backdrop").classList.add("hidden");
+      return;
+    }
+
+    // Manager Portal Actions
+    if (action === "open-manager-route") {
+      window.location.hash = "#/quan-ly";
+      checkRoute();
+      return;
+    }
+
+    if (action === "cancel-manager-auth") {
+      document.getElementById("manager-auth-backdrop").classList.add("hidden");
+      if (window.location.hash.startsWith("#/quan-ly")) {
+        window.location.hash = "#/cua-hang";
+      }
+      return;
+    }
+
+    if (action === "go-storefront") {
+      window.location.hash = "#/cua-hang";
+      checkRoute();
+      return;
+    }
+
+    if (action === "manager-logout") {
+      state.isManagerAuthed = false;
+      sessionStorage.removeItem(STORAGE_KEYS.MGR_AUTH);
+      window.location.hash = "#/cua-hang";
+      checkRoute();
+      return;
+    }
+
+    if (action === "switch-mgr-tab") {
+      state.mgrTab = target.getAttribute("data-tab");
+      document.querySelectorAll(".mgr-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === state.mgrTab);
       });
-      ["inventory", "orders", "settings"].forEach(t => {
-        document.getElementById(`mgr-tab-${t}`)?.classList.toggle("hidden", t !== state.mgrTab);
-      });
-    } else if (action === "open-add-product-modal") {
-      state.newProdImageData = "";
-      document.getElementById("new-prod-image-preview-wrap")?.classList.add("hidden");
-      handleSellModeChange("weight");
-      document.getElementById("add-product-form")?.closest(".modal-backdrop")?.classList.remove("hidden");
-    } else if (action === "clear-new-prod-image") {
-      state.newProdImageData = "";
-      const urlInput = document.getElementById("new-prod-image-url");
-      const fileInput = document.getElementById("new-prod-image-file");
-      if (urlInput) urlInput.value = "";
-      if (fileInput) fileInput.value = "";
-      document.getElementById("new-prod-image-preview-wrap")?.classList.add("hidden");
-    } else if (action === "delete-product") {
-      await handleDeleteProduct(target.dataset.id);
-    } else if (action === "open-restock-modal") {
-      const prod = products.find(p => p.id === target.dataset.id);
+      document.getElementById("mgr-tab-inventory").classList.toggle("hidden", state.mgrTab !== "inventory");
+      document.getElementById("mgr-tab-orders").classList.toggle("hidden", state.mgrTab !== "orders");
+      document.getElementById("mgr-tab-settings").classList.toggle("hidden", state.mgrTab !== "settings");
+      return;
+    }
+
+    if (action === "open-restock-modal") {
+      const prod = state.products.find((p) => p.id === target.getAttribute("data-id"));
       if (!prod) return;
       state.restockProductId = prod.id;
-      const nameLabel = document.getElementById("restock-product-name");
-      if (nameLabel) {
-        nameLabel.textContent = `${prod.name.vi} (Hiện còn: ${prod.stock} ${getStockUnitLabel(prod)})`;
-      }
-      document.getElementById("restock-form")?.closest(".modal-backdrop")?.classList.remove("hidden");
-    } else if (action === "filter-mgr-orders") {
-      state.mgrOrderFilter = target.dataset.status;
-      renderManagerOrders();
-    } else if (action === "cycle-order-status") {
-      const ord = orders.find(o => o.id === target.dataset.id);
+      document.getElementById("restock-product-name").textContent = `${prod.name.vi} (Hiện còn: ${prod.stock} ${getStockUnitLabel(prod)})`;
+      document.getElementById("restock-modal-backdrop").classList.remove("hidden");
+      return;
+    }
+
+    if (action === "close-restock-modal") {
+      document.getElementById("restock-modal-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "open-add-product-modal") {
+      openProductFormModal(null);
+      return;
+    }
+
+    if (action === "open-edit-product-modal") {
+      const prod = state.products.find((p) => p.id === target.getAttribute("data-id"));
+      if (prod) openProductFormModal(prod);
+      return;
+    }
+
+    if (action === "close-add-product-modal") {
+      document.getElementById("add-product-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "clear-new-prod-image") {
+      state.uploadedImageBase64 = "";
+      document.getElementById("new-prod-image-url").value = "";
+      document.getElementById("new-prod-image-file").value = "";
+      document.getElementById("new-prod-image-preview-wrap").classList.add("hidden");
+      return;
+    }
+
+    if (action === "delete-product") {
+      const prodId = target.getAttribute("data-id");
+      const idx = state.products.findIndex((p) => p.id === prodId);
+      if (idx === -1) return;
+      const targetProd = state.products[idx];
+      if (!confirm(`Bạn có chắc muốn xóa "${targetProd.name.vi}" khỏi danh mục?`)) return;
+
+      state.products.splice(idx, 1);
+      state.cart = state.cart.filter((it) => it.productId !== prodId);
+      saveCartLocal();
+      await autoSaveProducts();
+      renderCategoriesSidebar();
+      renderProductsGrid();
+      renderCartUI();
+      renderManagerPortal();
+      showToast(`🗑️ Đã xóa "${targetProd.name.vi}" và cập nhật hệ thống!`);
+      return;
+    }
+
+    if (action === "filter-mgr-orders") {
+      state.mgrOrderFilter = target.getAttribute("data-status");
+      renderManagerPortal();
+      return;
+    }
+
+    if (action === "update-order-status") {
+      const code = target.getAttribute("data-order-id");
+      const nextStatus = target.getAttribute("data-status");
+      const ord = state.orders.find((o) => o.code === code);
       if (!ord) return;
-      const flow = ["new", "preparing", "delivering", "completed"];
-      const nextIdx = (flow.indexOf(ord.status) + 1) % flow.length;
-      ord.status = flow[nextIdx];
-      await persistAllStoreData();
-      renderManagerAll();
-    } else if (action === "print-butcher-slip") {
-      const ord = orders.find(o => o.id === target.dataset.id);
-      const slipArea = document.getElementById("printable-slip-area");
-      if (!ord || !slipArea) return;
-      slipArea.textContent =
-        `=== PHIẾU SƠ CHẾ EMILY FOOD ===\nMã đơn: #${ord.id} | ${ord.createdAt}\nKhách: ${ord.customerName} (${ord.customerPhone})\nGiao nhận: ${ord.address}\n-------------------------------\n` +
-        ord.items.map(i => `- ${i.name}\n  Quy cách: ${i.specLabel} x ${i.qty} | Sơ chế: ${i.cutNote}`).join("\n") +
-        `\n-------------------------------\nGhi chú: ${ord.note || "Không có"}`;
-      slipArea.closest(".modal-backdrop")?.classList.remove("hidden");
-    } else if (action === "trigger-window-print") {
+
+      if (nextStatus === "cancelled" && ord.status !== "cancelled") {
+        ord.items.forEach((it) => {
+          const prod = state.products.find((p) => p.id === it.productId);
+          if (prod) {
+            prod.stock = Math.round((prod.stock + (it.stockDeduction || 1) * it.qty) * 100) / 100;
+          }
+        });
+        await autoSaveProducts();
+        renderProductsGrid();
+      }
+
+      ord.status = nextStatus;
+      await autoSaveOrders();
+      renderManagerPortal();
+      showToast(`✓ Đã cập nhật trạng thái đơn #${code}`);
+      return;
+    }
+
+    if (action === "open-slip-modal") {
+      const ord = state.orders.find((o) => o.code === target.getAttribute("data-order-id"));
+      if (!ord) return;
+      state.currentSlipText = buildOrderSlipText(ord);
+      document.getElementById("printable-slip-area").textContent = state.currentSlipText;
+      document.getElementById("slip-modal-backdrop").classList.remove("hidden");
+      return;
+    }
+
+    if (action === "close-slip-modal") {
+      document.getElementById("slip-modal-backdrop").classList.add("hidden");
+      return;
+    }
+
+    if (action === "trigger-window-print") {
       window.print();
-    } else if (action === "copy-slip-text") {
-      const text = document.getElementById("printable-slip-area")?.textContent || "";
-      navigator.clipboard?.writeText(text);
-      showToast("📋 Đã sao chép nội dung phiếu pha lóc!");
+      return;
+    }
+
+    if (action === "copy-slip-text") {
+      if (navigator.clipboard && state.currentSlipText) {
+        await navigator.clipboard.writeText(state.currentSlipText);
+        showToast("📋 Đã sao chép phiếu pha lóc vào bộ nhớ tạm!");
+      }
+      return;
+    }
+
+    if (action === "dispatch-zalo") {
+      const ord = state.orders.find((o) => o.code === target.getAttribute("data-order-id"));
+      if (!ord) return;
+      const text = buildOrderSlipText(ord);
+      if (navigator.clipboard) await navigator.clipboard.writeText(text).catch(() => {});
+      const zaloPhone = state.settings.mgrZalo.replace(/\D/g, "");
+      window.open(`https://zalo.me/${zaloPhone}`, "_blank");
+      showToast("💬 Đã chép chi tiết đơn & mở Zalo Quản lý!");
+      return;
+    }
+
+    if (action === "dispatch-email") {
+      const ord = state.orders.find((o) => o.code === target.getAttribute("data-order-id"));
+      if (!ord) return;
+      const subject = encodeURIComponent(`[Emily Food] Đơn hàng mới #${ord.code}`);
+      const body = encodeURIComponent(buildOrderSlipText(ord));
+      window.location.href = `mailto:${state.settings.mgrEmail}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    if (action === "export-backup-json") {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        products: state.products,
+        orders: state.orders
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `emily-food-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("⬇️ Đã tải tệp sao lưu dữ liệu!");
     }
   });
 
-  document.addEventListener("input", function (e) {
-    const action = e.target.dataset.action;
+  // Input events (Search, Price slider, URL preview)
+  document.addEventListener("input", (e) => {
+    const action = e.target.getAttribute("data-action");
+
     if (action === "search-input") {
-      state.search = e.target.value.trim();
-      renderProducts();
-    } else if (action === "price-slide") {
-      const label = document.getElementById("price-slider-value");
-      if (label) label.textContent = formatVND(e.target.value);
-    } else if (action === "mgr-inv-search") {
-      renderManagerInventory();
-    } else if (action === "modal-weight-slide") {
-      state.modalWeight = Math.max(0.1, Number(e.target.value) || 0.5);
-      const numInput = document.getElementById("modal-weight-input");
-      if (numInput) numInput.value = String(state.modalWeight);
-      updateModalLiveSubtotal();
-    } else if (action === "modal-weight-input") {
-      const parsed = parseFloat(e.target.value);
-      if (!isNaN(parsed) && parsed > 0) {
-        state.modalWeight = parsed;
-        const slider = document.getElementById("modal-weight-slider");
-        if (slider) slider.value = String(Math.min(5, Math.max(0.1, parsed)));
-        updateModalLiveSubtotal();
-      }
-    } else if (action === "preview-new-prod-url") {
-      state.newProdImageData = "";
-      const val = e.target.value.trim();
-      const prevWrap = document.getElementById("new-prod-image-preview-wrap");
-      const prevImg = document.getElementById("new-prod-image-preview");
-      if (val && prevImg && prevWrap) {
-        prevImg.src = val;
-        prevWrap.classList.remove("hidden");
-      } else {
-        prevWrap?.classList.add("hidden");
+      state.searchQuery = e.target.value.trim();
+      const otherId = e.target.id === "desktop-search-input" ? "mobile-search-input" : "desktop-search-input";
+      const otherEl = document.getElementById(otherId);
+      if (otherEl) otherEl.value = e.target.value;
+      renderProductsGrid();
+    }
+
+    if (action === "price-slide") {
+      state.pendingPrice = Number(e.target.value);
+      document.getElementById("price-slider-value").textContent = formatVND(state.pendingPrice);
+    }
+
+    if (action === "mgr-inv-search") {
+      state.mgrInvSearch = e.target.value.trim();
+      renderManagerPortal();
+    }
+
+    if (action === "preview-new-prod-url") {
+      const url = e.target.value.trim();
+      const wrap = document.getElementById("new-prod-image-preview-wrap");
+      const img = document.getElementById("new-prod-image-preview");
+      if (url) {
+        state.uploadedImageBase64 = "";
+        img.src = url;
+        document.getElementById("new-prod-image-status").textContent = "Xem trước ảnh từ đường dẫn";
+        wrap.classList.remove("hidden");
+      } else if (!state.uploadedImageBase64) {
+        wrap.classList.add("hidden");
       }
     }
   });
 
-  document.addEventListener("change", function (e) {
-    const action = e.target.dataset.action;
+  // Change events (Sort, Sell mode, File image upload, Payment, Storage mode)
+  document.addEventListener("change", (e) => {
+    const action = e.target.getAttribute("data-action");
+
     if (action === "sort-change") {
-      state.sort = e.target.value;
-      renderProducts();
-    } else if (action === "change-sell-mode") {
+      state.sortBy = e.target.value;
+      renderProductsGrid();
+    }
+
+    if (action === "change-sell-mode") {
       handleSellModeChange(e.target.value);
-    } else if (action === "change-storage-mode") {
-      toggleStorageConfigFields(e.target.value);
-    } else if (action === "upload-new-prod-image") {
+    }
+
+    if (action === "upload-new-prod-image") {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 600;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          state.newProdImageData = canvas.toDataURL("image/webp", 0.85);
-
-          const urlInput = document.getElementById("new-prod-image-url");
-          if (urlInput) urlInput.value = file.name;
-          const prevWrap = document.getElementById("new-prod-image-preview-wrap");
-          const prevImg = document.getElementById("new-prod-image-preview");
-          if (prevImg) prevImg.src = state.newProdImageData;
-          prevWrap?.classList.remove("hidden");
-        };
-        img.src = ev.target.result;
+      reader.onload = function (ev) {
+        state.uploadedImageBase64 = ev.target.result;
+        document.getElementById("new-prod-image-preview").src = state.uploadedImageBase64;
+        document.getElementById("new-prod-image-status").textContent = `Đã chọn tệp: ${file.name}`;
+        document.getElementById("new-prod-image-preview-wrap").classList.remove("hidden");
       };
       reader.readAsDataURL(file);
     }
+
+    if (action === "change-payment-method") {
+      document.getElementById("checkout-vietqr-hint").classList.toggle("hidden", e.target.value !== "VietQR");
+    }
+
+    if (action === "change-storage-mode") {
+      toggleStorageFields(e.target.value);
+    }
   });
 
-  document.addEventListener("submit", async function (e) {
-    const action = e.target.dataset.action;
+  // Form Submissions
+  document.addEventListener("submit", async (e) => {
+    const action = e.target.getAttribute("data-action");
+    if (!action) return;
+    e.preventDefault();
+
     if (action === "submit-order") {
-      await handleOrderSubmit(e);
-    } else if (action === "submit-manager-auth") {
-      e.preventDefault();
-      const pw = document.getElementById("mgr-login-password")?.value || "";
-      if (pw === settings.mgrPassword) {
-        state.isManagerLoggedIn = true;
-        sessionStorage.setItem("ef_mgr_auth", "1");
-        document.getElementById("mgr-auth-error")?.classList.add("hidden");
-        e.target.closest(".modal-backdrop")?.classList.add("hidden");
-        switchToManagerPortal(true);
-      } else {
-        document.getElementById("mgr-auth-error")?.classList.remove("hidden");
-      }
-    } else if (action === "submit-new-product") {
-      await handleCreateNewProduct(e);
-    } else if (action === "submit-restock") {
-      e.preventDefault();
-      const prod = products.find(p => p.id === state.restockProductId);
-      if (prod) {
-        const addedQty = Number(document.getElementById("restock-kg-input")?.value || 0);
-        prod.stock = Number((prod.stock + addedQty).toFixed(2));
-        await persistAllStoreData();
-        renderProducts();
-        renderManagerAll();
-        showToast(`✓ Đã nhập thêm kho cho "${prod.name.vi}"!`);
-      }
-      e.target.closest(".modal-backdrop")?.classList.add("hidden");
-    } else if (action === "save-store-settings") {
-      e.preventDefault();
-      settings.storeName = document.getElementById("cfg-store-name")?.value.trim() || settings.storeName;
-      settings.storeAddress = document.getElementById("cfg-store-address")?.value.trim() || settings.storeAddress;
-      settings.storeHotline = document.getElementById("cfg-store-hotline")?.value.trim() || settings.storeHotline;
-      settings.storeHours = document.getElementById("cfg-store-hours")?.value.trim() || settings.storeHours;
-      if (document.getElementById("cfg-mgr-zalo")) {
-        settings.mgrZalo = document.getElementById("cfg-mgr-zalo").value.trim();
-      }
-      if (document.getElementById("cfg-mgr-email")) {
-        settings.mgrEmail = document.getElementById("cfg-mgr-email").value.trim();
-      }
-      settings.mgrPassword = document.getElementById("cfg-mgr-password")?.value.trim() || settings.mgrPassword;
-      settings.storageMode = document.getElementById("cfg-storage-mode")?.value || "local";
-      settings.firebaseConfigJson = document.getElementById("cfg-firebase-json")?.value.trim() || "";
-      settings.serverApiUrl = document.getElementById("cfg-server-api-url")?.value.trim() || "";
+      if (state.cart.length === 0) return;
 
-      await persistAllStoreData();
-      syncStoreSettingsToDOM();
-      initCloudStorageIfConfigured();
-      showToast("✓ Đã lưu cấu hình hệ thống & đồng bộ dữ liệu!");
+      const customerName = document.getElementById("chk-name").value.trim();
+      const phone = document.getElementById("chk-phone").value.trim();
+      const address = document.getElementById("chk-address").value.trim();
+      const orderNote = document.getElementById("chk-note").value.trim();
+      const payment = document.getElementById("chk-payment").value;
+
+      const orderItems = state.cart.map((it) => {
+        const prod = state.products.find((p) => p.id === it.productId);
+        if (prod) {
+          prod.stock = Math.max(0, Math.round((prod.stock - it.stockDeduction * it.qty) * 100) / 100);
+        }
+        return {
+          productId: it.productId,
+          name: prod ? prod.name[state.lang] || prod.name.vi : it.fallbackName,
+          specLabel: it.specLabel,
+          stockDeduction: it.stockDeduction,
+          qty: it.qty,
+          cut: it.cut,
+          note: it.note,
+          lineTotal: it.lineUnitPrice * it.qty
+        };
+      });
+
+      const total = orderItems.reduce((s, it) => s + it.lineTotal, 0);
+      const orderCode = "EF-" + Math.floor(100000 + Math.random() * 900000);
+      const now = new Date().toLocaleString("vi-VN");
+
+      state.orders.unshift({
+        code: orderCode,
+        timestamp: Date.now(),
+        createdAt: now,
+        customerName,
+        phone,
+        deliveryMode: state.deliveryMode,
+        address,
+        orderNote,
+        payment,
+        items: orderItems,
+        total,
+        status: "new"
+      });
+
+      await autoSaveOrders();
+      await autoSaveProducts();
+
+      state.cart = [];
+      saveCartLocal();
+      renderCartUI();
+      renderProductsGrid();
+
+      document.getElementById("order-ok-code").textContent = orderCode;
+      document.getElementById("order-ok-summary").textContent = t("order_summary_tpl", { code: orderCode });
+
+      const qrBox = document.getElementById("order-ok-vietqr");
+      if (payment === "VietQR" && state.settings.bankId && state.settings.bankAcc) {
+        const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(state.settings.bankId)}-${encodeURIComponent(state.settings.bankAcc)}-compact2.png?amount=${total}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(state.settings.bankOwner || "")}`;
+        qrBox.innerHTML = `
+          <div style="background:#fff;padding:12px;border-radius:10px;text-align:center;border:1px solid #86efac;">
+            <div style="font-weight:700;margin-bottom:6px;color:#1e2220;">Quét mã VietQR để thanh toán ${formatVND(total)}</div>
+            <img src="${qrUrl}" alt="VietQR" style="max-width:210px;margin:0 auto;display:block;" />
+            <div style="font-size:11.5px;color:#5a615d;margin-top:6px;">Nội dung CK: <strong>${orderCode}</strong></div>
+          </div>
+        `;
+        qrBox.classList.remove("hidden");
+      } else {
+        qrBox.classList.add("hidden");
+      }
+
+      document.getElementById("order-success-banner").classList.remove("hidden");
+      e.target.reset();
+      document.getElementById("checkout-vietqr-hint").classList.add("hidden");
+      return;
+    }
+
+    if (action === "submit-manager-auth") {
+      const pwd = document.getElementById("mgr-login-password").value;
+      if (pwd === state.settings.mgrPassword) {
+        state.isManagerAuthed = true;
+        sessionStorage.setItem(STORAGE_KEYS.MGR_AUTH, "1");
+        document.getElementById("manager-auth-backdrop").classList.add("hidden");
+        checkRoute();
+      } else {
+        document.getElementById("mgr-auth-error").classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (action === "submit-restock") {
+      const prod = state.products.find((p) => p.id === state.restockProductId);
+      if (!prod) return;
+      const addQty = parseFloat(document.getElementById("restock-kg-input").value) || 0;
+      prod.stock = Math.round((prod.stock + addQty) * 100) / 100;
+      await autoSaveProducts();
+      document.getElementById("restock-modal-backdrop").classList.add("hidden");
+      renderManagerPortal();
+      renderProductsGrid();
+      showToast(`✓ Đã nhập thêm ${addQty} ${getStockUnitLabel(prod)} cho ${prod.name.vi} và tự động lưu!`);
+      return;
+    }
+
+    if (action === "submit-new-product") {
+  const editId = (document.getElementById("edit-prod-id")?.value || "").trim();
+  const cat = document.getElementById("new-prod-cat").value;
+  const sellMode = document.getElementById("new-prod-sell-mode").value;
+  const packLabel = sellMode === "weight" ? "" : document.getElementById("new-prod-pack-label").value.trim();
+
+  const descViEl = document.getElementById("new-prod-desc-vi") || document.getElementById("new-prod-desc");
+  const descEnEl = document.getElementById("new-prod-desc-en") || document.getElementById("new-prod-desc");
+  const descVi = descViEl ? descViEl.value.trim() : "";
+  const descEn = descEnEl ? descEnEl.value.trim() : descVi;
+
+  const urlImg = document.getElementById("new-prod-image-url")?.value.trim() || "";
+  const finalImage = state.uploadedImageBase64 || urlImg;
+
+  const emojiMap = {
+    seafood: "🦐",
+    beef: "🥩",
+    vegetarian: "🥗",
+    "ready-to-cook": "🍱"
+  };
+
+  if (editId) {
+    const existing = state.products.find((p) => String(p.id) === String(editId));
+    if (existing) {
+      if (typeof existing.name !== "object" || !existing.name) existing.name = { vi: "", en: "" };
+      if (typeof existing.origin !== "object" || !existing.origin) existing.origin = { vi: "", en: "" };
+      if (typeof existing.desc !== "object" || !existing.desc) existing.desc = { vi: "", en: "" };
+
+      existing.name.vi = document.getElementById("new-prod-name-vi").value.trim();
+      existing.name.en = document.getElementById("new-prod-name-en").value.trim();
+      existing.category = cat;
+      existing.origin.vi = document.getElementById("new-prod-origin").value.trim();
+      existing.origin.en = document.getElementById("new-prod-origin").value.trim();
+      existing.sellMode = sellMode;
+      existing.packLabel = packLabel;
+      existing.price = Number(document.getElementById("new-prod-price").value);
+      existing.stock = parseFloat(document.getElementById("new-prod-stock").value);
+      existing.desc.vi = descVi;
+      existing.desc.en = descEn;
+      existing.image = finalImage;
+
+      await autoSaveProducts();
+      showToast(`✓ Đã cập nhật "${existing.name.vi}" và tự động lưu!`);
+    }
+  } else {
+    const newProd = {
+      id: "ef-" + Date.now(),
+      category: cat,
+      emoji: emojiMap[cat] || "🍽️",
+      image: finalImage,
+      sellMode,
+      packLabel,
+      origin: {
+        vi: document.getElementById("new-prod-origin").value.trim(),
+        en: document.getElementById("new-prod-origin").value.trim()
+      },
+      name: {
+        vi: document.getElementById("new-prod-name-vi").value.trim(),
+        en: document.getElementById("new-prod-name-en").value.trim()
+      },
+      desc: {
+        vi: descVi || "Sản phẩm tuyển chọn chuẩn Emily Food.",
+        en: descEn || "Curated premium item by Emily Food."
+      },
+      price: Number(document.getElementById("new-prod-price").value),
+      stock: parseFloat(document.getElementById("new-prod-stock").value),
+      cuts: {
+        vi: ["Không (Giữ nguyên tiêu chuẩn)", "Hút chân không bổ sung"],
+        en: ["None (Standard pack)", "Extra vacuum seal"]
+      }
+    };
+    state.products.unshift(newProd);
+    await autoSaveProducts();
+    showToast(`✓ Đã đăng bán "${newProd.name.vi}" và tự động lưu!`);
+  }
+
+  document.getElementById("edit-prod-id").value = "";
+  document.getElementById("add-product-backdrop")?.classList.add("hidden");
+  e.target.reset();
+  state.uploadedImageBase64 = "";
+  renderManagerPortal();
+  renderCategoriesSidebar();
+  renderProductsGrid();
+  return;
+}
+
+    if (action === "save-store-settings") {
+      state.settings.storeName = document.getElementById("cfg-store-name").value.trim();
+      state.settings.address = document.getElementById("cfg-store-address").value.trim();
+      state.settings.hotline = document.getElementById("cfg-store-hotline").value.trim();
+      state.settings.hours = document.getElementById("cfg-store-hours").value.trim();
+      state.settings.mgrZalo = document.getElementById("cfg-mgr-zalo").value.trim();
+      state.settings.mgrEmail = document.getElementById("cfg-mgr-email").value.trim();
+      state.settings.mgrPassword = document.getElementById("cfg-mgr-password").value.trim();
+      state.settings.bankId = document.getElementById("cfg-bank-id").value.trim();
+      state.settings.bankAcc = document.getElementById("cfg-bank-acc").value.trim();
+      state.settings.bankOwner = document.getElementById("cfg-bank-owner").value.trim();
+      state.settings.storageMode = document.getElementById("cfg-storage-mode").value;
+      state.settings.firebaseJson = document.getElementById("cfg-firebase-json").value.trim();
+      state.settings.serverApiUrl = document.getElementById("cfg-server-api-url").value.trim();
+
+      await autoSaveSettings();
+      syncStoreInfoUI();
+      await initStorageEngine();
+      showToast("✓ Đã lưu cấu hình cửa hàng & kết nối server!");
     }
   });
 
-  // =========================================================================
-  // 9. KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
-  // =========================================================================
-  function init() {
-    syncStoreSettingsToDOM();
-    initCloudStorageIfConfigured();
-    applyLanguage(state.lang);
+  window.addEventListener("hashchange", checkRoute);
 
-    if (window.location.hash === "#/quan-ly" && state.isManagerLoggedIn) {
-      switchToManagerPortal(true);
-    } else {
-      switchToManagerPortal(false);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  /* --------------------------------------------------------------------
+     9. INITIALIZE APPLICATION
+     -------------------------------------------------------------------- */
+  syncStoreInfoUI();
+  applyLanguage();
+  renderCategoriesSidebar();
+  renderProductsGrid();
+  renderCartUI();
+  initStorageEngine();
+  checkRoute();
 })();

@@ -388,6 +388,8 @@
   }
 
   const state = {
+    currentPage: 1,
+    itemsPerPage: 9,
     lang: localStorage.getItem(STORAGE_KEYS.LANG) || "vi",
     products: loadJSON(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
     cart: loadJSON(STORAGE_KEYS.CART, []),
@@ -750,102 +752,150 @@
     return list;
   }
 
-  function renderProductsGrid() {
-    const grid = document.getElementById("product-grid");
-    const emptyBox = document.getElementById("empty-products-box");
-    const countLabel = document.getElementById("results-count-label");
-    const chipsBar = document.getElementById("active-filters-bar");
-    if (!grid) return;
+  function renderProducts() {
+  const grid = document.getElementById("product-grid");
+  const emptyBox = document.getElementById("empty-products-box");
+  const countLabel = document.getElementById("results-count-label");
+  const paginationEl = document.getElementById("product-pagination");
+  if (!grid) return;
 
-    const chips = [];
-    if (state.selectedCategory !== "all") {
-      chips.push(`<span class="filter-chip">${t("chip_category")}: ${getCatLabel(state.selectedCategory)}</span>`);
+  const filtered = getFilteredProducts();
+  const totalItems = filtered.length;
+  const perPage = state.itemsPerPage || 9;
+  const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+
+  // Đảm bảo trang hiện tại luôn hợp lệ khi lọc/tìm kiếm
+  if (state.currentPage > totalPages) state.currentPage = totalPages;
+  if (state.currentPage < 1) state.currentPage = 1;
+
+  const startIndex = (state.currentPage - 1) * perPage;
+  const endIndex = startIndex + perPage;
+  const paginatedItems = filtered.slice(startIndex, endIndex);
+
+  if (countLabel) {
+    if (totalItems === 0) {
+      countLabel.textContent = state.lang === "vi" ? "0 sản phẩm" : "0 products";
+    } else {
+      const showFrom = startIndex + 1;
+      const showTo = Math.min(endIndex, totalItems);
+      countLabel.textContent = state.lang === "vi"
+        ? `Hiển thị ${showFrom}–${showTo} trên ${totalItems} sản phẩm (Trang ${state.currentPage}/${totalPages})`
+        : `Showing ${showFrom}–${showTo} of ${totalItems} products (Page ${state.currentPage}/${totalPages})`;
     }
-    if (state.maxPrice < 5000000) {
-      chips.push(`<span class="filter-chip">${t("chip_price", { price: formatVND(state.maxPrice) })}</span>`);
-    }
-    if (state.searchQuery) {
-      chips.push(`<span class="filter-chip">${t("chip_search", { q: state.searchQuery })}</span>`);
-    }
-    if (chipsBar) {
-      chipsBar.innerHTML = chips.join("");
-      chipsBar.classList.toggle("hidden", chips.length === 0);
-    }
-
-    const filtered = getFilteredProducts();
-    if (countLabel) {
-      countLabel.textContent = t("results_count", {
-        count: filtered.length,
-        total: state.products.length
-      });
-    }
-
-    if (filtered.length === 0) {
-      grid.innerHTML = "";
-      emptyBox?.classList.remove("hidden");
-      return;
-    }
-    emptyBox?.classList.add("hidden");
-
-    grid.innerHTML = filtered
-      .map((p) => {
-        const isOut = p.stock <= 0;
-        const isLow = p.stock > 0 && p.stock <= 3;
-        const themeClass = p.category === "seafood" ? "sea-theme" : "";
-        const catClass = p.category === "seafood" ? "sea" : "";
-        const priceClass = p.category === "seafood" ? "sea" : "";
-        const discountPct =
-          p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-
-        const stockText = isOut
-          ? t("out_of_stock")
-          : t("in_stock", { stock: `${p.stock} ${getStockUnitLabel(p)}` });
-
-        const visualContent = p.image
-          ? `<img src="${p.image}" alt="${p.name[state.lang] || p.name.vi}" class="product-visual-img" />`
-          : `<div style="font-size:58px;line-height:1;">${p.emoji || "🍽️"}</div>`;
-
-        return `
-          <article class="product-card">
-            <div class="product-visual-box ${themeClass}" data-action="open-product-modal" data-id="${p.id}">
-              <div class="product-badges-top">
-                <span class="badge-origin">${p.origin?.[state.lang] || p.origin?.vi || ""}</span>
-                ${discountPct > 0 ? `<span class="badge-sale">-${discountPct}%</span>` : ""}
-              </div>
-              ${visualContent}
-              <div class="badge-stock-bottom">
-                <span class="stock-pill ${isOut ? "out" : isLow ? "low" : ""}">${stockText}</span>
-              </div>
-            </div>
-
-            <div class="product-body">
-              <div>
-                <div class="product-cat-label ${catClass}">${getCatLabel(p.category)}</div>
-                <h3 class="product-title" data-action="open-product-modal" data-id="${p.id}">${p.name[state.lang] || p.name.vi}</h3>
-                <p class="product-excerpt">${p.desc?.[state.lang] || p.desc?.vi || ""}</p>
-              </div>
-
-              <div>
-                <div class="product-price-row">
-                  <span class="price-current ${priceClass}">${formatVND(p.price)}</span>
-                  <span class="price-unit">${getUnitLabel(p)}</span>
-                  ${p.oldPrice ? `<span class="price-old">${formatVND(p.oldPrice)}</span>` : ""}
-                </div>
-                <div class="product-card-actions" style="margin-top:10px;">
-                  <button type="button" class="btn-card-add ${p.category === "seafood" ? "sea" : ""}" data-action="quick-add" data-id="${p.id}" ${isOut ? "disabled" : ""}>
-                    ${isOut ? t("out_of_stock") : t("quick_add")}
-                  </button>
-                  <button type="button" class="btn-card-custom" data-action="open-product-modal" data-id="${p.id}" ${isOut ? "disabled" : ""}>
-                    ${t("customize_btn")}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
   }
+
+  if (totalItems === 0) {
+    grid.innerHTML = "";
+    if (paginationEl) paginationEl.innerHTML = "";
+    emptyBox?.classList.remove("hidden");
+    return;
+  }
+  emptyBox?.classList.add("hidden");
+
+  grid.innerHTML = paginatedItems.map(prod => {
+    const isSea = prod.category === "seafood";
+    const unitText = getProductUnitText(prod, state.lang);
+
+    const discountPct = prod.oldPrice && prod.oldPrice > prod.price
+      ? Math.round((1 - prod.price / prod.oldPrice) * 100)
+      : 0;
+
+    const sellBadge = prod.sellMode === "tray"
+      ? `📦 ${prod.packLabel || "Theo khay"}`
+      : (prod.sellMode === "fixed" ? `⚖️ ${prod.packLabel || "Cố định"}` : "🔪 Cắt theo yêu cầu");
+
+    // Hiển thị ảnh thật nếu có, nếu chưa có thì hiển thị icon mặc định
+    const visualContent = prod.image
+      ? `<img src="${prod.image}" alt="${prod.name[state.lang] || prod.name.vi}" class="product-visual-img" loading="lazy" />`
+      : `<div style="padding:0 18px;text-align:center;">
+           <div style="font-size:38px;margin-bottom:6px;">${isSea ? "🐟" : (prod.category === "vegetarian" ? "🌿" : "🥩")}</div>
+           <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);">${sellBadge}</div>
+         </div>`;
+
+    return `
+      <article class="product-card">
+        <div class="product-visual-box ${isSea ? "sea-theme" : ""}" data-action="open-product-modal" data-id="${prod.id}">
+          <div class="product-badges-top">
+            <span class="badge-origin">${prod.origin}</span>
+            ${discountPct > 0 ? `<span class="badge-sale">-${discountPct}%</span>` : ""}
+          </div>
+          ${visualContent}
+          <div class="badge-stock-bottom">
+            <span class="lot-pill">${prod.lot}</span>
+          </div>
+        </div>
+
+        <div class="product-body">
+          <div>
+            <div class="product-cat-label ${isSea ? "sea" : ""}">${getCategoryLabel(prod.category)}</div>
+            <h3 class="product-title" data-action="open-product-modal" data-id="${prod.id}">
+              ${prod.name[state.lang] || prod.name.vi}
+            </h3>
+            <p class="product-excerpt">${prod.desc[state.lang] || prod.desc.vi || ""}</p>
+          </div>
+
+          <div>
+            <div class="product-price-row">
+              <span class="price-current ${isSea ? "sea" : ""}">${formatVND(prod.price)}</span>
+              <span class="price-unit">${unitText}</span>
+              ${prod.oldPrice ? `<span class="price-old">${formatVND(prod.oldPrice)}</span>` : ""}
+            </div>
+
+            <div class="product-card-actions" style="margin-top:10px;">
+              <button type="button" class="btn-card-add ${isSea ? "sea" : ""}" data-action="quick-add" data-id="${prod.id}">
+                ${state.lang === "vi" ? "+ Thêm nhanh" : "+ Quick Add"}
+              </button>
+              <button type="button" class="btn-card-custom" data-action="open-product-modal" data-id="${prod.id}">
+                ${state.lang === "vi" ? "Tùy chọn" : "Options"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  renderPagination(totalPages);
+}
+
+function renderPaginationGrid(totalPages) {
+  const paginationEl = document.getElementById("product-pagination");
+  if (!paginationEl) return;
+
+  // Nếu chỉ có 1 trang thì ẩn thanh phân trang cho gọn
+  if (totalPages <= 1) {
+    paginationEl.innerHTML = "";
+    return;
+  }
+
+  const cur = state.currentPage;
+  let html = `
+    <button type="button" class="page-btn" data-action="change-page" data-page="${cur - 1}" ${cur === 1 ? "disabled" : ""}>
+      ${state.lang === "vi" ? "← Trước" : "← Prev"}
+    </button>
+  `;
+
+  for (let i = 1; i <= totalPages; i++) {
+    // Hiển thị trang đầu, trang cuối, và các trang lân cận trang hiện tại
+    if (i === 1 || i === totalPages || (i >= cur - 1 && i <= cur + 1)) {
+      html += `
+        <button type="button" class="page-btn ${i === cur ? "active" : ""}" data-action="change-page" data-page="${i}">
+          ${i}
+        </button>
+      `;
+    } else if (i === cur - 2 || i === cur + 2) {
+      html += `<span class="page-dots">...</span>`;
+    }
+  }
+
+  html += `
+    <button type="button" class="page-btn" data-action="change-page" data-page="${cur + 1}" ${cur === totalPages ? "disabled" : ""}>
+      ${state.lang === "vi" ? "Sau →" : "Next →"}
+    </button>
+  `;
+
+  paginationEl.innerHTML = html;
+}
 
   /* --------------------------------------------------------------------
      6. CART, CUSTOMIZATION MODAL & CHECKOUT

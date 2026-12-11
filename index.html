@@ -50,7 +50,7 @@
             id="header-search-input"
             data-action="search-input"
             data-i18n-placeholder="search_placeholder"
-            placeholder="Tìm Wagyu, Cá hồi, Bào ngư, Iberico..."
+            placeholder="Tìm Wagyu, Bào ngư, Sò điệp, Iberico..."
           />
           <span class="search-icon">🔍</span>
         </div>
@@ -332,22 +332,22 @@
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <div>
-              <label class="form-field-label">Họ và tên *</label>
+              <label for="chk-name" class="form-field-label">Họ và tên *</label>
               <input type="text" id="chk-name" class="form-input" required placeholder="Nguyễn Văn A" />
             </div>
             <div>
-              <label class="form-field-label">Số điện thoại *</label>
+              <label for="chk-phone" class="form-field-label">Số điện thoại *</label>
               <input type="tel" id="chk-phone" class="form-input" required placeholder="0909xxxxxx" />
             </div>
           </div>
 
           <div id="chk-address-wrap" style="margin-bottom:10px;">
-            <label class="form-field-label">Địa chỉ nhận hàng *</label>
+            <label for="chk-address" class="form-field-label">Địa chỉ nhận hàng *</label>
             <input type="text" id="chk-address" class="form-input" required placeholder="Số nhà, tên đường, phường/quận..." />
           </div>
 
           <div style="margin-bottom:10px;">
-            <label class="form-field-label" data-i18n="pay_label">Phương thức thanh toán:</label>
+            <label for="chk-payment" class="form-field-label" data-i18n="pay_label">Phương thức thanh toán:</label>
             <select id="chk-payment" class="form-select">
               <option value="COD (Tiền mặt khi nhận hàng)">COD (Tiền mặt khi nhận hàng)</option>
               <option value="Chuyển khoản ngân hàng / QR">Chuyển khoản ngân hàng / QR</option>
@@ -355,7 +355,7 @@
           </div>
 
           <div style="margin-bottom:12px;">
-            <label class="form-field-label">Ghi chú đơn hàng</label>
+            <label for="chk-note" class="form-field-label">Ghi chú đơn hàng</label>
             <input type="text" id="chk-note" class="form-input" placeholder="Khung giờ nhận hàng mong muốn..." />
           </div>
 
@@ -389,7 +389,7 @@
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
           Nhập mật khẩu quản lý để theo dõi và xử lý đơn hàng khách đặt.
         </p>
-        <input type="password" id="mgr-login-password" class="form-input" required placeholder="Mật khẩu (mặc định: admin123)" />
+        <input type="password" id="mgr-login-password" class="form-input" required placeholder="Mật khẩu quản lý" />
         <p id="mgr-auth-error" class="hidden" style="color:#b91c1c;font-size:12.5px;margin-top:6px;">
           Mật khẩu không chính xác!
         </p>
@@ -407,7 +407,7 @@
       <div class="container manager-topbar-inner">
         <div>
           <strong style="font-size:16px;">📋 Quản Lý Đơn Hàng — Emily Food</strong>
-          <span style="font-size:12px;opacity:0.85;margin-left:10px;">Danh mục 33 sản phẩm cố định</span>
+          <span style="font-size:12px;opacity:0.85;margin-left:10px;">Danh mục <span class="mgr-product-count">0</span> sản phẩm cố định</span>
         </div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-dispatch" data-action="go-storefront">← Về trang bán hàng</button>
@@ -426,7 +426,7 @@
           📦 Đơn hàng khách đặt <span id="mgr-neworders-badge" class="cart-badge">0</span>
         </button>
         <button type="button" class="mgr-tab-btn" data-action="switch-mgr-tab" data-tab="catalog">
-          📖 Danh sách 33 sản phẩm đang bán
+          📖 Danh sách <span class="mgr-product-count">0</span> sản phẩm đang bán
         </button>
       </div>
 
@@ -477,6 +477,7 @@
     </div>
   </div>
 
+  <script src="products.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

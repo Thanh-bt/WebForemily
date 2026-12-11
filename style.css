@@ -1193,3 +1193,36 @@ a {
     width: 150px;
   }
 }
+/* Ảnh sản phẩm */
+.product-img {
+  display: block;
+  max-width: 100%;
+  max-height: 125px;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.modal-artwork-box .product-img {
+  max-height: 220px;
+}
+
+/* Khi in: chỉ in phiếu đơn hàng */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-slip-area,
+  #printable-slip-area * {
+    visibility: visible;
+  }
+  #printable-slip-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    background: #fff;
+    font-size: 13px;
+  }
+}

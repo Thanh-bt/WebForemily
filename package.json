@@ -1,0 +1,14 @@
+{
+  "name": "emily-food-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Máy chủ đặt hàng & quản lý đơn hàng cho Emily Food",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "set-password": "node server.js set-password"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
